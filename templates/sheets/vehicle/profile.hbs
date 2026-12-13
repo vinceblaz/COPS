@@ -1,0 +1,27 @@
+<section class="tab cops-tab {{tab.cssClass}}" data-group="primary" data-tab="profile">
+  <section class="cops-block">
+    <h2>{{localize "COPS.Vehicle.Profile"}}</h2>
+    <div class="cops-grid cops-grid-3">
+      <label>{{localize "COPS.Vehicle.Speed"}} <input type="number" name="system.speed" value="{{source.speed}}" min="0" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Vehicle.Acceleration"}} <input type="number" name="system.acceleration" value="{{source.acceleration}}" min="0" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Vehicle.SeatsFront"}} <input type="number" name="system.seats.front" value="{{source.seats.front}}" min="0" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Vehicle.SeatsBack"}} <input type="number" name="system.seats.back" value="{{source.seats.back}}" min="0" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Common.Price"}} <input type="number" name="system.price" value="{{source.price}}" min="0" {{disabled (not editable)}}></label>
+      <label class="cops-checkbox"><input type="checkbox" name="system.policeOnly" {{checked source.policeOnly}} {{disabled (not editable)}}> {{localize "COPS.Vehicle.PoliceOnly"}}</label>
+    </div>
+    <label>{{localize "COPS.Vehicle.Special"}} <input type="text" name="system.special" value="{{source.special}}" {{disabled (not editable)}}></label>
+  </section>
+
+  <section class="cops-block">
+    <h2>{{localize "COPS.Vehicle.Damage"}}</h2>
+    <div class="cops-grid cops-grid-3">
+      <label class="cops-checkbox"><input type="checkbox" name="system.damage.windshield" {{checked source.damage.windshield}} {{disabled (not editable)}}> {{localize "COPS.Vehicle.Windshield"}}</label>
+      <label>{{localize "COPS.Vehicle.Tires"}} <input type="number" name="system.damage.tires" value="{{source.damage.tires}}" min="0" {{disabled (not editable)}}></label>
+      <label class="cops-checkbox"><input type="checkbox" name="system.damage.brakes" {{checked source.damage.brakes}} {{disabled (not editable)}}> {{localize "COPS.Vehicle.Brakes"}}</label>
+      <label class="cops-checkbox"><input type="checkbox" name="system.damage.hood" {{checked source.damage.hood}} {{disabled (not editable)}}> {{localize "COPS.Vehicle.Hood"}}</label>
+      {{#if isGM}}<label>{{localize "COPS.Vehicle.FuelLeak"}} <input type="number" name="system.damage.fuelLeak" value="{{source.damage.fuelLeak}}" min="0" {{disabled (not editable)}}></label>{{/if}}
+      <label class="cops-checkbox"><input type="checkbox" name="system.damage.gearbox" {{checked source.damage.gearbox}} {{disabled (not editable)}}> {{localize "COPS.Vehicle.Gearbox"}}</label>
+    </div>
+  </section>
+
+</section>

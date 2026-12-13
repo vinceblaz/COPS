@@ -1,0 +1,18 @@
+<div class="cops-chat-card cops-init-report">
+  <h3>{{localize "COPS.Init.ReportTitle"}} — v{{version}}</h3>
+  <table>
+    <thead><tr><th>{{localize "COPS.Init.Pack"}}</th><th>{{localize "COPS.Init.Created"}}</th><th>{{localize "COPS.Init.Updated"}}</th><th>{{localize "COPS.Init.Unchanged"}}</th></tr></thead>
+    <tbody>
+    {{#each report as |r|}}
+      {{#if r.error}}
+      <tr class="cops-error"><td>{{r.label}}</td><td colspan="3">{{r.error}}</td></tr>
+      {{else}}
+      <tr><td>{{r.label}}</td><td>{{r.created}}</td><td>{{r.updated}}</td><td>{{r.unchanged}}</td></tr>
+      {{#if r.orphans}}<tr><td colspan="4" class="cops-muted">{{localize "COPS.Init.Orphans"}} : {{r.orphans}}</td></tr>{{/if}}
+      {{#if r.duplicates}}<tr><td colspan="4" class="cops-muted">{{localize "COPS.Init.Duplicates"}} : {{r.duplicates}}</td></tr>{{/if}}
+      {{/if}}
+    {{/each}}
+    </tbody>
+  </table>
+  <p>{{#if failed}}{{localize "COPS.Init.Failed"}}{{else}}{{localize "COPS.Init.Done"}}{{/if}}</p>
+</div>

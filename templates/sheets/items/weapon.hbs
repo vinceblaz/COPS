@@ -1,0 +1,23 @@
+<div class="cops-grid cops-grid-3">
+  <label>{{localize "COPS.Weapon.Category"}} <select name="system.category" {{disabled (not editable)}}>{{selectOptions config.weaponCategories selected=source.category localize=true}}</select></label>
+  <label>{{localize "COPS.Weapon.Skill"}} <select name="system.skill" {{disabled (not editable)}}><option value="">—</option>{{selectOptions config.skills selected=source.skill localize=true}}</select></label>
+  <label>{{localize "COPS.Skill.Specialization"}} <input type="text" name="system.specialization" value="{{source.specialization}}" {{disabled (not editable)}}></label>
+  <label data-tooltip="COPS.Weapon.AccuracyHint">PR <input type="number" name="system.accuracy" value="{{source.accuracy}}" {{disabled (not editable)}}></label>
+  <label data-tooltip="COPS.Weapon.PowerHint">PU <input type="number" name="system.power" value="{{source.power}}" {{disabled (not editable)}}></label>
+  <label data-tooltip="COPS.Weapon.StoppingPowerHint">FA <input type="number" name="system.stoppingPower" value="{{source.stoppingPower}}" {{disabled (not editable)}}></label>
+  <label data-tooltip="COPS.Weapon.BurstHint">VRC <input type="number" name="system.burst" value="{{source.burst}}" min="0" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Weapon.Range"}} (m) <input type="number" name="system.range" value="{{source.range}}" min="0" {{disabled (not editable)}}></label>
+  <label data-tooltip="COPS.Weapon.SuppressionHint">VC <input type="number" name="system.suppression" value="{{source.suppression}}" min="0" {{disabled (not editable)}}></label>
+  <label data-tooltip="COPS.Weapon.RateOfFireHint">CT <input type="number" name="system.rateOfFire" value="{{source.rateOfFire}}" min="0" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Weapon.Capacity"}} <input type="number" name="system.ammo.capacity" value="{{source.ammo.capacity}}" min="0" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Weapon.Reload"}} <select name="system.ammo.reload" {{disabled (not editable)}}>{{selectOptions config.reloadTypes selected=source.ammo.reload localize=true}}</select></label>
+  <label>{{localize "COPS.Weapon.Loaded"}} <input type="number" name="system.ammo.loaded" value="{{source.ammo.loaded}}" min="0" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Weapon.AmmoType"}} <select name="system.ammoType" {{disabled (not editable)}}>{{selectOptions config.ammoTypes selected=source.ammoType localize=true}}</select></label>
+  <label>{{localize "COPS.Weapon.DamageFlat"}} <input type="number" name="system.damageFlat" value="{{source.damageFlat}}" {{disabled (not editable)}}></label>
+  <label class="cops-checkbox"><input type="checkbox" name="system.area" {{checked source.area}} {{disabled (not editable)}}> {{localize "COPS.Weapon.Area"}}</label>
+  <label>{{localize "COPS.Common.Price"}} <input type="number" name="system.price" value="{{source.price}}" min="0" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Common.Restricted"}} <select name="system.restricted" {{disabled (not editable)}}>{{selectOptions config.restrictions selected=source.restricted localize=true}}</select></label>
+  <label>{{localize "COPS.Weapon.Carry"}} <input type="text" name="system.carry" value="{{source.carry}}" {{disabled (not editable)}}></label>
+</div>
+<input type="hidden" name="system.ammo.reloadCode" value="{{source.ammo.reloadCode}}">
+<label>{{localize "COPS.Weapon.Special"}} <input type="text" name="system.special" value="{{source.special}}" {{disabled (not editable)}}></label>

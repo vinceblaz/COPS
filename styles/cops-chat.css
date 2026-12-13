@@ -1,0 +1,20 @@
+/* C.O.P.S. — cartes de chat. */
+.cops-chat-card table { width: 100%; font-size: 0.9em; }
+.cops-chat-card .cops-error { color: #a00; }
+.cops-relay-ping { font-style: italic; }
+.cops-pool-roll .cops-notation { font-weight: bold; font-size: 1.05em; }
+.cops-pool-roll .cops-dice { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; margin: 0.4rem 0; padding: 0; }
+.cops-pool-roll .cops-die { width: 26px; height: 26px; line-height: 24px; text-align: center; font-weight: bold; border-radius: 4px; border: 2px solid #888; background: #fff; color: #222; }
+.cops-pool-roll .cops-die-blue { background: #1f4fa0; color: #fff; border-color: #0b2550; }
+.cops-pool-roll .cops-die-black { background: #111; color: #fff; border-color: #000; }
+.cops-pool-roll .cops-die-success { border-color: #2e7d32; box-shadow: 0 0 0 1px #2e7d32; }
+.cops-pool-roll .cops-die-failure { opacity: 0.55; }
+.cops-pool-roll .cops-die-reroll { border-style: dashed; }
+.cops-pool-roll .cops-die-exploded::after { content: "↻"; font-size: 0.6em; vertical-align: super; }
+.cops-pool-roll .cops-card-summary { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; font-size: 0.9em; }
+.cops-pool-roll .cops-verdict { text-align: center; font-weight: bold; margin: 0.3rem 0; padding: 0.15rem; border-radius: 3px; }
+.cops-pool-roll .cops-verdict-success { background: rgba(46, 125, 50, 0.15); color: #1b5e20; }
+.cops-pool-roll .cops-verdict-failure { background: rgba(160, 0, 0, 0.12); color: #8b0000; }
+.cops-pool-roll .cops-opposition { border-top: 1px dotted #999; margin-top: 0.3rem; padding-top: 0.2rem; }
+.cops-pool-roll .cops-card-buttons button { width: 100%; }
+.cops-pool-roll .cops-warning { color: #b35c00; }

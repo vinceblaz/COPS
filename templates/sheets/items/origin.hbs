@@ -1,0 +1,5 @@
+<div class="cops-grid cops-grid-3">
+  <label>{{localize "COPS.Origin.Step"}} <select name="system.step" {{disabled (not editable)}}>{{selectOptions config.originSteps selected=source.step localize=true}}</select></label>
+  <label>{{localize "COPS.Points.Adrenaline"}} <input type="number" name="system.adrenaline" value="{{source.adrenaline}}" min="0" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Points.Seniority"}} <input type="number" name="system.seniority" value="{{source.seniority}}" min="0" {{disabled (not editable)}}></label>
+</div>

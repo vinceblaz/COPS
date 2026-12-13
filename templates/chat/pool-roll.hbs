@@ -1,0 +1,41 @@
+<div class="cops-chat-card cops-pool-roll">
+  {{#if isPrivate}}
+  <p class="cops-muted">{{localize "COPS.Roll.Private"}}</p>
+  {{else}}
+  <header class="cops-card-header">
+    <span class="cops-notation">{{meta.notation}}</span>
+  </header>
+  {{#if meta.autoMods.length}}
+  <p class="cops-muted">{{#each meta.autoMods as |m|}}{{localize m}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+  {{/if}}
+  <ol class="cops-dice">
+    {{#each dice as |d|}}
+    <li class="cops-die cops-die-{{d.color}} {{#if d.success}}cops-die-success{{else}}cops-die-failure{{/if}} {{#if d.reroll}}cops-die-reroll{{/if}} {{#if d.exploded}}cops-die-exploded{{/if}}"
+        data-tooltip="{{#if d.reroll}}{{localize "COPS.Roll.Reroll"}}{{/if}}">{{d.result}}</li>
+    {{/each}}
+  </ol>
+  <div class="cops-card-summary">
+    <span>{{localize "COPS.Roll.Successes"}} : <strong>{{outcome.successes}}</strong></span>
+    <span>{{localize "COPS.Roll.Difficulty"}} : {{prepared.difficulty}}</span>
+    <span>{{localize "COPS.Roll.Margin"}} : <strong>{{outcome.margin}}</strong></span>
+    {{#if outcome.crashTests}}<span class="cops-warning">{{localize "COPS.Roll.CrashTests"}} : {{outcome.crashTests}}</span>{{/if}}
+  </div>
+  {{#if prepared.noChance}}
+  <p class="cops-verdict cops-verdict-failure">{{localize "COPS.Roll.NoChance"}}</p>
+  {{else}}
+  <p class="cops-verdict {{#if outcome.success}}cops-verdict-success{{else}}cops-verdict-failure{{/if}}">
+    {{#if outcome.success}}{{localize "COPS.Roll.Success"}}{{else}}{{localize "COPS.Roll.Failure"}}{{/if}}
+  </p>
+  {{/if}}
+  {{#if meta.opposition}}
+  <div class="cops-opposition">
+    <p>{{localize "COPS.Roll.OppositionAgainst"}} <strong>{{meta.opposition.name}}</strong> ({{meta.opposition.successes}} / {{outcome.successes}})</p>
+    <p class="cops-verdict">{{localize (concat "COPS.Roll.Opposition." meta.opposition.winner)}}{{#if meta.opposition.margin}} — {{localize "COPS.Roll.Margin"}} {{meta.opposition.margin}}{{/if}}</p>
+  </div>
+  {{else}}
+  <footer class="cops-card-buttons">
+    <button type="button" data-cops-action="oppose"><i class="fa-solid fa-people-arrows"></i> {{localize "COPS.Roll.Oppose"}}</button>
+  </footer>
+  {{/if}}
+  {{/if}}
+</div>

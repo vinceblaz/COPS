@@ -1,0 +1,8 @@
+<div class="cops-grid cops-grid-3">
+  <label>{{localize "COPS.Drug.ResistanceAttribute"}} <select name="system.resistance.attribute" {{disabled (not editable)}}>{{selectOptions config.attributes selected=source.resistance.attribute localize=true}}</select></label>
+  <label>{{localize "COPS.Drug.ResistanceDifficulty"}} <input type="number" name="system.resistance.difficulty" value="{{source.resistance.difficulty}}" min="0" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Common.Price"}} <input type="number" name="system.price" value="{{source.price}}" min="0" {{disabled (not editable)}}></label>
+</div>
+<label>{{localize "COPS.Drug.Effects"}} <input type="text" name="system.effects" value="{{source.effects}}" {{disabled (not editable)}}></label>
+<label>{{localize "COPS.Drug.Duration"}} <input type="text" name="system.duration" value="{{source.duration}}" {{disabled (not editable)}}></label>
+<label>{{localize "COPS.Drug.Addiction"}} <input type="text" name="system.addiction" value="{{source.addiction}}" {{disabled (not editable)}}></label>

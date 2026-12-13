@@ -1,0 +1,61 @@
+<div class="cops-sheet-body">
+  <header class="cops-sheet-header">
+    <img class="cops-portrait" src="{{actor.img}}" data-edit="img" data-action="editImage" alt="{{actor.name}}" width="96" height="96">
+    <div class="cops-header-fields">
+      <input class="cops-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize "COPS.Sheet.Name"}}" {{disabled (not editable)}}>
+      <div class="cops-grid cops-grid-3">
+        <label>{{localize "COPS.Vehicle.Category"}}
+          <select name="system.category" {{disabled (not editable)}}>{{selectOptions config.vehicleCategories selected=source.category localize=true}}</select>
+        </label>
+        <label>{{localize "COPS.Vehicle.Structure"}}
+          <span class="cops-pair">
+            <input type="number" name="system.structure.value" value="{{source.structure.value}}" step="1" {{disabled (not editable)}}>
+            / <input type="number" name="system.structure.max" value="{{source.structure.max}}" min="0" step="1" {{disabled (not editable)}}>
+          </span>
+        </label>
+        <label class="cops-checkbox"><input type="checkbox" name="system.armored" {{checked source.armored}} {{disabled (not editable)}}> {{localize "COPS.Vehicle.Armored"}}</label>
+      </div>
+    </div>
+  </header>
+
+  <section class="cops-block">
+    <h2>{{localize "COPS.Vehicle.Profile"}}</h2>
+    <div class="cops-grid cops-grid-3">
+      <label>{{localize "COPS.Vehicle.Speed"}} <input type="number" name="system.speed" value="{{source.speed}}" min="0" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Vehicle.Acceleration"}} <input type="number" name="system.acceleration" value="{{source.acceleration}}" min="0" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Vehicle.SeatsFront"}} <input type="number" name="system.seats.front" value="{{source.seats.front}}" min="0" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Vehicle.SeatsBack"}} <input type="number" name="system.seats.back" value="{{source.seats.back}}" min="0" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Common.Price"}} <input type="number" name="system.price" value="{{source.price}}" min="0" {{disabled (not editable)}}></label>
+      <label class="cops-checkbox"><input type="checkbox" name="system.policeOnly" {{checked source.policeOnly}} {{disabled (not editable)}}> {{localize "COPS.Vehicle.PoliceOnly"}}</label>
+    </div>
+    <label>{{localize "COPS.Vehicle.Special"}} <input type="text" name="system.special" value="{{source.special}}" {{disabled (not editable)}}></label>
+  </section>
+
+  <section class="cops-block">
+    <h2>{{localize "COPS.Vehicle.Damage"}}</h2>
+    <div class="cops-grid cops-grid-3">
+      <label class="cops-checkbox"><input type="checkbox" name="system.damage.windshield" {{checked source.damage.windshield}} {{disabled (not editable)}}> {{localize "COPS.Vehicle.Windshield"}}</label>
+      <label>{{localize "COPS.Vehicle.Tires"}} <input type="number" name="system.damage.tires" value="{{source.damage.tires}}" min="0" {{disabled (not editable)}}></label>
+      <label class="cops-checkbox"><input type="checkbox" name="system.damage.brakes" {{checked source.damage.brakes}} {{disabled (not editable)}}> {{localize "COPS.Vehicle.Brakes"}}</label>
+      <label class="cops-checkbox"><input type="checkbox" name="system.damage.hood" {{checked source.damage.hood}} {{disabled (not editable)}}> {{localize "COPS.Vehicle.Hood"}}</label>
+      {{#if isGM}}<label>{{localize "COPS.Vehicle.FuelLeak"}} <input type="number" name="system.damage.fuelLeak" value="{{source.damage.fuelLeak}}" min="0" {{disabled (not editable)}}></label>{{/if}}
+      <label class="cops-checkbox"><input type="checkbox" name="system.damage.gearbox" {{checked source.damage.gearbox}} {{disabled (not editable)}}> {{localize "COPS.Vehicle.Gearbox"}}</label>
+    </div>
+  </section>
+
+  <section class="cops-block">
+    <h2>{{localize "COPS.Vehicle.Occupants"}}</h2>
+    {{#each occupants as |o|}}<p>{{o.name}} — {{localize (concat "COPS.Vehicle.Role." o.role)}}</p>{{else}}<p class="cops-empty">{{localize "COPS.Vehicle.OccupantsLater"}}</p>{{/each}}
+  </section>
+
+  <div class="cops-grid cops-grid-2">
+    {{#each itemTypes as |group|}}
+      {{> "systems/cops/templates/partials/item-list.hbs" group=group editable=@root.editable}}
+    {{/each}}
+  </div>
+
+  <section class="cops-block cops-notes">
+    <h2>{{localize "COPS.Sheet.Description"}}</h2>
+    <prose-mirror name="system.description" value="{{source.description}}" button="true" toggled="false">{{{enriched.description}}}</prose-mirror>
+  </section>
+</div>

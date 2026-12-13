@@ -1,0 +1,18 @@
+<header class="cops-sheet-header">
+    <img class="cops-portrait" src="{{actor.img}}" data-edit="img" data-action="editImage" alt="{{actor.name}}" width="96" height="96">
+    <div class="cops-header-fields">
+      <input class="cops-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize "COPS.Sheet.Name"}}" {{disabled (not editable)}}>
+      <div class="cops-grid cops-grid-3">
+        <label>{{localize "COPS.Vehicle.Category"}}
+          <select name="system.category" {{disabled (not editable)}}>{{selectOptions config.vehicleCategories selected=source.category localize=true}}</select>
+        </label>
+        <label>{{localize "COPS.Vehicle.Structure"}}
+          <span class="cops-pair">
+            <input type="number" name="system.structure.value" value="{{source.structure.value}}" step="1" {{disabled (not editable)}}>
+            / <input type="number" name="system.structure.max" value="{{source.structure.max}}" min="0" step="1" {{disabled (not editable)}}>
+          </span>
+        </label>
+        <label class="cops-checkbox"><input type="checkbox" name="system.armored" {{checked source.armored}} {{disabled (not editable)}}> {{localize "COPS.Vehicle.Armored"}}</label>
+      </div>
+    </div>
+  </header>

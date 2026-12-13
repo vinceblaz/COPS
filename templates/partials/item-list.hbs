@@ -1,0 +1,42 @@
+{{!-- Liste d'items d'un type : {{> "systems/cops/templates/partials/item-list.hbs" group=... editable=...}} --}}
+<section class="cops-item-group" data-type="{{group.type}}">
+  <header class="cops-item-group-header">
+    <h3>{{localize group.label}}</h3>
+    {{#if editable}}
+    <button type="button" class="cops-icon-button" data-action="createItem" data-type="{{group.type}}" data-tooltip="COPS.Sheet.AddItem">
+      <i class="fa-solid fa-plus"></i>
+    </button>
+    {{/if}}
+  </header>
+  <ol class="cops-item-list">
+    {{#each group.list as |item|}}
+    <li class="cops-item-row" data-item-id="{{item.id}}">
+      <img class="cops-item-img" src="{{item.img}}" alt="" width="24" height="24">
+      <a class="cops-item-name" data-action="editItem">{{item.name}}{{#if item.system.specialization}} [{{item.system.specialization}}]{{/if}}</a>
+      {{#if (eq item.type "skill")}}
+        <button type="button" class="cops-icon-button" data-action="rollSkill" data-tooltip="COPS.Roll.RollSkill"><i class="fa-solid fa-dice-d10"></i></button>
+        {{#if item.system.missingSpecialization}}<span class="cops-warning" data-tooltip="COPS.Warning.MissingSpecialization"><i class="fa-solid fa-triangle-exclamation"></i></span>{{/if}}
+        <label class="cops-inline">
+          <input type="number" min="2" max="9" step="1" value="{{item.system.level}}" data-item-field="system.level" data-dtype="Number" {{disabled (not ../editable)}}>+
+        </label>
+        <span class="cops-muted">{{localize (lookup @root.config.attributeAbbreviations item.system.defaultAttribute)}}</span>
+      {{else if (eq item.type "gear")}}
+        <label class="cops-inline">× <input type="number" min="0" value="{{item.system.quantity}}" data-item-field="system.quantity" data-dtype="Number" {{disabled (not ../editable)}}></label>
+      {{else if (eq item.type "weapon")}}
+        <span class="cops-muted">PR {{item.system.accuracy}} · PU {{item.system.power}} · FA {{item.system.stoppingPower}}</span>
+      {{else if (eq item.type "armor")}}
+        <label class="cops-inline"><input type="checkbox" {{checked item.system.equipped}} data-item-field="system.equipped" {{disabled (not ../editable)}}> {{localize "COPS.Armor.Equipped"}}</label>
+      {{else if (eq item.type "contact")}}
+        <span class="cops-muted">{{localize (lookup @root.config.contactKinds item.system.kind)}} · {{localize "COPS.Contact.Level"}} {{item.system.level}}</span>
+      {{else if (eq item.type "training")}}
+        <span class="cops-muted">{{localize "COPS.Training.Level"}} {{item.system.level}} · ×{{item.system.times}}</span>
+      {{/if}}
+      {{#if ../editable}}
+      <button type="button" class="cops-icon-button" data-action="deleteItem" data-tooltip="COPS.Sheet.DeleteItem"><i class="fa-solid fa-trash"></i></button>
+      {{/if}}
+    </li>
+    {{else}}
+    <li class="cops-empty">{{localize "COPS.Sheet.Empty"}}</li>
+    {{/each}}
+  </ol>
+</section>

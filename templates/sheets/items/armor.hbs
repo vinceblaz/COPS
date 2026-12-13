@@ -1,0 +1,15 @@
+<div class="cops-grid cops-grid-3">
+  <label>{{localize "COPS.Armor.Dice"}} <input type="number" name="system.protection.dice" value="{{source.protection.dice}}" min="0" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Armor.Flat"}} <input type="number" name="system.protection.flat" value="{{source.protection.flat}}" min="0" {{disabled (not editable)}}></label>
+  <label class="cops-checkbox"><input type="checkbox" name="system.equipped" {{checked source.equipped}} {{disabled (not editable)}}> {{localize "COPS.Armor.Equipped"}}</label>
+  <label>{{localize "COPS.Armor.PenaltyDice"}} <input type="number" name="system.penalty.dice" value="{{source.penalty.dice}}" min="0" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Armor.PenaltyScope"}} <select name="system.penalty.scope" {{disabled (not editable)}}>{{selectOptions config.penaltyScopes selected=source.penalty.scope localize=true}}</select></label>
+  <label>{{localize "COPS.Common.Price"}} <input type="number" name="system.price" value="{{source.price}}" min="0" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Common.Restricted"}} <select name="system.restricted" {{disabled (not editable)}}>{{selectOptions config.restrictions selected=source.restricted localize=true}}</select></label>
+</div>
+<fieldset>
+  <legend>{{localize "COPS.Armor.Locations"}}</legend>
+  <multi-select name="system.locations" {{disabled (not editable)}}>
+    {{selectOptions config.hitLocations selected=source.locations localize=true}}
+  </multi-select>
+</fieldset>

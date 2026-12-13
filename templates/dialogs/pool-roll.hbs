@@ -1,0 +1,68 @@
+<div class="cops-roll-form">
+  {{#if opposition}}
+  <p class="cops-roll-opposition"><i class="fa-solid fa-people-arrows"></i> {{localize "COPS.Roll.OpposingTo"}} <strong>{{opposition.againstName}}</strong>{{#if opposition.againstLabel}} ({{opposition.againstLabel}}){{/if}}</p>
+  {{/if}}
+  {{#if label}}<p class="cops-roll-label"><strong>{{label}}</strong></p>{{/if}}
+
+  <div class="cops-grid cops-grid-2">
+    <label>{{localize "COPS.Roll.Skill"}}
+      <select name="skill">
+        {{#if direct}}<option value="direct" selected>{{localize "COPS.Roll.Direct"}}</option>{{/if}}
+        <option value="attribute" {{#if (eq selected "attribute")}}selected{{/if}}>{{localize "COPS.Roll.AttributeOnly"}}</option>
+        <option value="none" {{#if (eq selected "none")}}selected{{/if}}>{{localize "COPS.Roll.NoSkill"}}</option>
+        {{#each skills as |s|}}
+        <option value="{{s.id}}" {{#if (eq ../selected s.id)}}selected{{/if}}>{{s.label}}</option>
+        {{/each}}
+      </select>
+    </label>
+    <label>{{localize "COPS.Roll.Attribute"}}
+      <select name="attribute">
+        {{#each attributes as |a|}}<option value="{{a.key}}" {{#if a.selected}}selected{{/if}}>{{a.label}}</option>{{/each}}
+      </select>
+    </label>
+  </div>
+
+  {{#if direct}}
+  <div class="cops-grid cops-grid-2">
+    <label>{{localize "COPS.Npc.Threshold"}} <input type="number" name="directThreshold" value="{{directThreshold}}" min="2" max="10"></label>
+    <label>{{localize "COPS.Npc.Dice"}} <input type="number" name="directDice" value="{{directDice}}" min="0"></label>
+  </div>
+  {{/if}}
+
+  <label class="cops-checkbox" data-tooltip="COPS.Roll.OutsideSpecializationHint">
+    <input type="checkbox" name="outsideSpecialization"> {{localize "COPS.Roll.OutsideSpecialization"}}
+  </label>
+
+  <div class="cops-grid cops-grid-2">
+    <label>{{localize "COPS.Roll.Difficulty"}} <input type="number" name="difficulty" value="{{difficulty}}" min="1"></label>
+    <label>{{localize "COPS.Roll.Visibility"}}
+      <select name="rollMode">{{selectOptions rollModes selected=rollMode localize=true}}</select>
+    </label>
+  </div>
+
+  <fieldset>
+    <legend>{{localize "COPS.Roll.Modifiers"}}</legend>
+    <div class="cops-grid cops-grid-3">
+      <label data-tooltip="COPS.Roll.ModDiceHint">{{localize "COPS.Roll.ModDice"}} <input type="number" name="modDice" value="0"></label>
+      <label data-tooltip="COPS.Roll.ModThresholdHint">{{localize "COPS.Roll.ModThreshold"}} <input type="number" name="modThreshold" value="0"></label>
+      <label data-tooltip="COPS.Roll.ModDifficultyHint">{{localize "COPS.Roll.ModDifficulty"}} <input type="number" name="modDifficulty" value="0"></label>
+    </div>
+    {{#each autoMods as |m|}}
+    <label class="cops-checkbox"><input type="checkbox" name="auto.{{m.id}}" checked> {{localize m.label}}</label>
+    {{/each}}
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "COPS.Roll.SpecialDice"}}</legend>
+    <div class="cops-grid cops-grid-2">
+      <label data-tooltip="COPS.Roll.BlueDiceHint">{{localize "COPS.Roll.BlueDice"}} <input type="number" name="blueDice" value="0" min="0"></label>
+      <label data-tooltip="COPS.Roll.BlackDiceHint">{{localize "COPS.Roll.BlackDice"}} <input type="number" name="blackDice" value="0" min="0"></label>
+    </div>
+  </fieldset>
+
+  {{#if opposition}}
+  <label class="cops-checkbox"><input type="checkbox" name="melee"> {{localize "COPS.Roll.Melee"}}</label>
+  {{/if}}
+
+  <div class="cops-roll-preview"></div>
+</div>

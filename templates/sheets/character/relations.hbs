@@ -1,0 +1,15 @@
+<section class="tab cops-tab {{tab.cssClass}}" data-group="primary" data-tab="relations">
+  <section class="cops-block">
+    <h2>{{localize "COPS.Sheet.Team"}}</h2>
+    <div class="cops-grid cops-grid-2">
+      <label>{{localize "COPS.Character.Partner"}}
+        <select name="system.partner" {{disabled (not editable)}}>
+          <option value="">—</option>
+          {{selectOptions partners selected=source.partner valueAttr="value" labelAttr="label"}}
+        </select>
+      </label>
+      <label class="cops-checkbox"><input type="checkbox" name="system.teamLeader" {{checked source.teamLeader}} {{disabled (not editable)}}> {{localize "COPS.Character.TeamLeader"}}</label>
+    </div>
+  </section>
+  {{> "systems/cops/templates/partials/item-list.hbs" group=groups.contact editable=editable}}
+</section>

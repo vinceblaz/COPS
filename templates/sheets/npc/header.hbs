@@ -1,0 +1,24 @@
+<header class="cops-sheet-header">
+    <img class="cops-portrait" src="{{actor.img}}" data-edit="img" data-action="editImage" alt="{{actor.name}}" width="96" height="96">
+    <div class="cops-header-fields">
+      <input class="cops-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize "COPS.Sheet.Name"}}" {{disabled (not editable)}}>
+      <div class="cops-grid cops-grid-3">
+        <label>{{localize "COPS.Npc.Template"}}
+          <select name="system.template" {{disabled (not editable)}}>{{selectOptions config.npcTemplates selected=source.template localize=true}}</select>
+        </label>
+        <label>{{localize "COPS.HitPoints.Label"}}
+          <span class="cops-pair">
+            <input type="number" name="system.hitPoints.value" value="{{source.hitPoints.value}}" step="1" {{disabled (not editable)}}>
+            / <input type="number" name="system.hitPoints.max" value="{{source.hitPoints.max}}" min="0" step="1" {{disabled (not editable)}}>
+          </span>
+        </label>
+        <label>{{localize "COPS.Points.Adrenaline"}}
+          <span class="cops-pair">
+            <input type="number" name="system.adrenaline.value" value="{{source.adrenaline.value}}" min="0" step="1" {{disabled (not editable)}}>
+            / <input type="number" name="system.adrenaline.max" value="{{source.adrenaline.max}}" min="0" step="1" {{disabled (not editable)}}>
+          </span>
+        </label>
+      </div>
+      {{#if system.belowHalf}}<p class="cops-warning">{{localize "COPS.HitPoints.BelowHalf"}}</p>{{/if}}
+    </div>
+  </header>

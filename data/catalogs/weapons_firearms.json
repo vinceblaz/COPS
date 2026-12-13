@@ -1,0 +1,437 @@
+{
+  "_meta": {
+    "source": "Livre de base C.O.P.S., tableaux des armes, relu par le porteur le 12/12/2026",
+    "legend": {
+      "pr": "précision",
+      "pu": "puissance",
+      "fa": "facteur d'arrêt",
+      "vrc": "valeur de recul en rafale (null = pas de rafale)",
+      "range": "portée en mètres",
+      "vc": "valeur de couverture",
+      "ct": "cadence de tir",
+      "ammo.reload": "magazine (c), single (b), cylinder (s), other (bd, à confirmer) ; reloadCode garde le code du livre",
+      "restricted": "policeArmy (*) ; copsIssue (**)",
+      "seeDescription": "colonnes marquées * renvoyant à la description de l'arme"
+    }
+  },
+  "items": [
+    {
+      "seedKey": "weapon.beretta-fink-a021",
+      "name": "Beretta Fink A021",
+      "category": "handgun",
+      "pr": 0,
+      "pu": 2,
+      "fa": 1,
+      "vrc": null,
+      "range": 15,
+      "vc": 4,
+      "ct": 1,
+      "ammo": {
+        "capacity": 8,
+        "reload": "magazine",
+        "reloadCode": "c"
+      },
+      "price": 600,
+      "restricted": null,
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.black-mamba-s121",
+      "name": "Black Mamba s-121",
+      "category": "handgun",
+      "pr": -1,
+      "pu": 2,
+      "fa": 1,
+      "vrc": 3,
+      "range": 20,
+      "vc": 3,
+      "ct": 3,
+      "ammo": {
+        "capacity": 18,
+        "reload": "magazine",
+        "reloadCode": "c"
+      },
+      "price": 750,
+      "restricted": null,
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.calico-km021",
+      "name": "Calico KM021",
+      "category": "handgun",
+      "pr": 0,
+      "pu": 2,
+      "fa": 1,
+      "vrc": 5,
+      "range": 20,
+      "vc": 2,
+      "ct": 2,
+      "ammo": {
+        "capacity": 28,
+        "reload": "magazine",
+        "reloadCode": "c"
+      },
+      "price": 1500,
+      "restricted": null,
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.colt-afrikaneer-031s",
+      "name": "Colt « Afrikaneer » 031.s",
+      "category": "handgun",
+      "pr": 0,
+      "pu": 3,
+      "fa": 1,
+      "vrc": null,
+      "range": 30,
+      "vc": 4,
+      "ct": 1,
+      "ammo": {
+        "capacity": 6,
+        "reload": "cylinder",
+        "reloadCode": "s"
+      },
+      "price": 1850,
+      "restricted": "copsIssue",
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.colt-terminator-031",
+      "name": "Colt Terminator 031",
+      "category": "handgun",
+      "pr": 0,
+      "pu": 3,
+      "fa": 1,
+      "vrc": 3,
+      "range": 20,
+      "vc": 2,
+      "ct": 3,
+      "ammo": {
+        "capacity": 24,
+        "reload": "magazine",
+        "reloadCode": "c"
+      },
+      "price": 1100,
+      "restricted": null,
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.compact-uni-031r",
+      "name": "Compact Uni-031 r",
+      "category": "handgun",
+      "pr": 0,
+      "pu": 3,
+      "fa": 1,
+      "vrc": null,
+      "range": 30,
+      "vc": 3,
+      "ct": 2,
+      "ammo": {
+        "capacity": 12,
+        "reload": "magazine",
+        "reloadCode": "c"
+      },
+      "price": 2000,
+      "restricted": "copsIssue",
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.free-snake-s131",
+      "name": "Free Snake S-131",
+      "category": "handgun",
+      "pr": -1,
+      "pu": 3,
+      "fa": 1,
+      "vrc": null,
+      "range": 20,
+      "vc": 4,
+      "ct": 1,
+      "ammo": {
+        "capacity": 6,
+        "reload": "magazine",
+        "reloadCode": "c"
+      },
+      "price": 950,
+      "restricted": null,
+      "errata": "Munitions 6 c (errata ; le tableau du livre indique 6 s)",
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.hk-shark-ii-131",
+      "name": "H&K Shark II 131",
+      "category": "handgun",
+      "pr": 1,
+      "pu": 3,
+      "fa": 1,
+      "vrc": null,
+      "range": 30,
+      "vc": 3,
+      "ct": 2,
+      "ammo": {
+        "capacity": 9,
+        "reload": "magazine",
+        "reloadCode": "c"
+      },
+      "price": 1200,
+      "restricted": null,
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.ruger-falcon-041",
+      "name": "Ruger Falcon 041",
+      "category": "handgun",
+      "pr": 0,
+      "pu": 4,
+      "fa": 1,
+      "vrc": null,
+      "range": 30,
+      "vc": 5,
+      "ct": 1,
+      "ammo": {
+        "capacity": 5,
+        "reload": "cylinder",
+        "reloadCode": "s"
+      },
+      "price": 1000,
+      "restricted": null,
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.sw-defender-d021",
+      "name": "S&W Defender d-021",
+      "category": "handgun",
+      "pr": 0,
+      "pu": 2,
+      "fa": 1,
+      "vrc": null,
+      "range": 20,
+      "vc": 4,
+      "ct": 1,
+      "ammo": {
+        "capacity": 6,
+        "reload": "magazine",
+        "reloadCode": "c"
+      },
+      "price": 650,
+      "restricted": null,
+      "errata": "Munitions 6 c (errata ; le tableau du livre indique 6 s)",
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.sony-getaway-121",
+      "name": "Sony Getaway-121",
+      "category": "handgun",
+      "pr": -1,
+      "pu": 2,
+      "fa": 1,
+      "vrc": null,
+      "range": 15,
+      "vc": 6,
+      "ct": 1,
+      "ammo": {
+        "capacity": 4,
+        "reload": "single",
+        "reloadCode": "b"
+      },
+      "price": 800,
+      "restricted": null,
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.benelli-053-tactical",
+      "name": "Benelli 053 Tactical",
+      "category": "longArm",
+      "pr": 0,
+      "pu": 5,
+      "fa": 3,
+      "vrc": null,
+      "range": 25,
+      "vc": 3,
+      "ct": 1,
+      "ammo": {
+        "capacity": 8,
+        "reload": "single",
+        "reloadCode": "b"
+      },
+      "price": 600,
+      "restricted": null,
+      "seeDescription": [
+        "pr"
+      ],
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.colt-m17-041",
+      "name": "Colt M17-041",
+      "category": "longArm",
+      "pr": 0,
+      "pu": 4,
+      "fa": 1,
+      "vrc": 4,
+      "range": 125,
+      "vc": 2,
+      "ct": 1,
+      "ammo": {
+        "capacity": 22,
+        "reload": "magazine",
+        "reloadCode": "c"
+      },
+      "price": 6000,
+      "restricted": "policeArmy",
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.hellfire-032fx",
+      "name": "Hellfire 032fx",
+      "category": "longArm",
+      "pr": 0,
+      "pu": 3,
+      "fa": 2,
+      "vrc": 4,
+      "range": 75,
+      "vc": 3,
+      "ct": 2,
+      "ammo": {
+        "capacity": 18,
+        "reload": "magazine",
+        "reloadCode": "c"
+      },
+      "price": 4000,
+      "restricted": "policeArmy",
+      "seeDescription": [
+        "ct",
+        "pr"
+      ],
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.ram-striker-031",
+      "name": "Ram Striker 031",
+      "category": "longArm",
+      "pr": 0,
+      "pu": 3,
+      "fa": 1,
+      "vrc": null,
+      "range": 25,
+      "vc": 6,
+      "ct": 1,
+      "ammo": {
+        "capacity": 1,
+        "reload": "other",
+        "reloadCode": "bd"
+      },
+      "price": 400,
+      "restricted": null,
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.sharp-251ll",
+      "name": "Sharp 251LL",
+      "category": "longArm",
+      "pr": 2,
+      "pu": 5,
+      "fa": 1,
+      "vrc": null,
+      "range": 600,
+      "vc": 6,
+      "ct": 1,
+      "ammo": {
+        "capacity": 6,
+        "reload": "magazine",
+        "reloadCode": "c"
+      },
+      "price": 10000,
+      "restricted": "policeArmy",
+      "seeDescription": [
+        "pr"
+      ],
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.smoker-033fx",
+      "name": "Smoker 033fx",
+      "category": "longArm",
+      "pr": 0,
+      "pu": 3,
+      "fa": 3,
+      "vrc": null,
+      "range": 125,
+      "vc": 4,
+      "ct": 1,
+      "ammo": {
+        "capacity": 12,
+        "reload": "magazine",
+        "reloadCode": "c"
+      },
+      "price": 8000,
+      "restricted": "policeArmy",
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.sony-tsunami-143",
+      "name": "Sony Tsunami-143",
+      "category": "longArm",
+      "pr": -1,
+      "pu": 4,
+      "fa": 3,
+      "vrc": 3,
+      "range": 40,
+      "vc": 3,
+      "ct": 1,
+      "ammo": {
+        "capacity": 20,
+        "reload": "magazine",
+        "reloadCode": "c"
+      },
+      "price": 8000,
+      "restricted": "policeArmy",
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.mckiddie-095",
+      "name": "Mckiddie 095",
+      "category": "heavy",
+      "pr": 0,
+      "pu": 9,
+      "fa": 5,
+      "vrc": null,
+      "range": 100,
+      "vc": null,
+      "ct": 1,
+      "ammo": {
+        "capacity": 4,
+        "reload": "single",
+        "reloadCode": "b"
+      },
+      "price": 30000,
+      "restricted": "policeArmy",
+      "seeDescription": [
+        "vc"
+      ],
+      "status": "relu-porteur"
+    },
+    {
+      "seedKey": "weapon.stoner-17-jungle-042",
+      "name": "Stoner '17 Jungle 042",
+      "category": "heavy",
+      "pr": 0,
+      "pu": 4,
+      "fa": 2,
+      "vrc": 6,
+      "range": 400,
+      "vc": 2,
+      "ct": null,
+      "ammo": {
+        "capacity": 200,
+        "reload": "other",
+        "reloadCode": "bd"
+      },
+      "price": 15000,
+      "restricted": "policeArmy",
+      "seeDescription": [
+        "ct"
+      ],
+      "status": "relu-porteur"
+    }
+  ]
+}

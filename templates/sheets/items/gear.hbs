@@ -1,0 +1,6 @@
+<div class="cops-grid cops-grid-3">
+  <label>{{localize "COPS.Gear.Quantity"}} <input type="number" name="system.quantity" value="{{source.quantity}}" min="0" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Common.Price"}} <input type="number" name="system.price" value="{{source.price}}" min="0" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Common.Restricted"}} <select name="system.restricted" {{disabled (not editable)}}>{{selectOptions config.restrictions selected=source.restricted localize=true}}</select></label>
+  <label class="cops-checkbox"><input type="checkbox" name="system.copsIssue" {{checked source.copsIssue}} {{disabled (not editable)}}> {{localize "COPS.Gear.CopsIssue"}}</label>
+</div>

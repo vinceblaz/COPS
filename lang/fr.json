@@ -1,0 +1,475 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Cops",
+      "npc": "PNJ",
+      "vehicle": "Véhicule"
+    },
+    "Item": {
+      "skill": "Compétence",
+      "weapon": "Arme",
+      "armor": "Protection",
+      "training": "Stage",
+      "contact": "Relation",
+      "origin": "Origine",
+      "gear": "Équipement",
+      "drug": "Drogue"
+    }
+  },
+  "COPS": {
+    "Attribute": {
+      "Build": "Carrure",
+      "Charm": "Charme",
+      "Coordination": "Coordination",
+      "Education": "Éducation",
+      "Perception": "Perception",
+      "Reflexes": "Réflexes",
+      "Cool": "Sang-froid"
+    },
+    "AttributeAbbr": {
+      "Build": "CAR",
+      "Charm": "CHA",
+      "Coordination": "COO",
+      "Education": "ÉDU",
+      "Perception": "PER",
+      "Reflexes": "RÉF",
+      "Cool": "SF"
+    },
+    "Skill": {
+      "LongArms": "Arme d'épaule",
+      "MeleeWeapons": "Arme de contact",
+      "Handguns": "Arme de poing",
+      "HeavyWeapons": "Arme lourde",
+      "Athletics": "Athlétisme",
+      "Bureaucracy": "Bureaucratie",
+      "Driving": "Conduite",
+      "Knowledge": "Connaissance",
+      "CloseCombat": "Corps à corps",
+      "Disguise": "Déguisement",
+      "Stealth": "Discrétion",
+      "Electronics": "Électronique",
+      "Eloquence": "Éloquence",
+      "Forgery": "Falsification",
+      "Computers": "Informatique",
+      "CopInstinct": "Instinct de flic",
+      "Intimidation": "Intimidation",
+      "Gambling": "Jeu",
+      "Throwing": "Lancer",
+      "Mechanics": "Mécanique",
+      "Medicine": "Médecine",
+      "Piloting": "Pilotage",
+      "FirstAid": "Premiers secours",
+      "Psychology": "Psychologie",
+      "Rhetoric": "Rhétorique",
+      "CrimeScene": "Scène de crime",
+      "BurstFire": "Tir en rafales",
+      "Key": "Compétence du catalogue",
+      "Level": "Niveau (seuil)",
+      "DefaultAttribute": "Caractéristique associée",
+      "SpecializationFrom": "Spécialisation obligatoire dès",
+      "Specialization": "Spécialisation",
+      "SpecializationOptions": "Spécialisations proposées (séparées par des virgules)",
+      "AdrenalineAllowed": "Points d'adrénaline utilisables"
+    },
+    "Stance": {
+      "Hidden": "Planqué",
+      "Cautious": "Prudent",
+      "Normal": "Normal",
+      "Aggressive": "Agressif",
+      "UltraViolent": "Ultra-violent"
+    },
+    "HitLocation": {
+      "Legs": "Jambes",
+      "Abdomen": "Abdomen",
+      "Torso": "Torse",
+      "Arms": "Bras",
+      "Head": "Tête",
+      "All": "Tout le corps"
+    },
+    "Approach": {
+      "Aggressive": "Agressive",
+      "Inquisitive": "Inquisitrice",
+      "Detached": "Détachée",
+      "Polite": "Polie",
+      "Friendly": "Amicale"
+    },
+    "NpcTemplate": {
+      "Citizen": "Citoyen",
+      "Thug": "Truand",
+      "Gangster": "Gangster",
+      "Cop": "Flic du LAPD",
+      "Informant": "Indic",
+      "Animal": "Animal",
+      "Custom": "Personnalisé"
+    },
+    "VehicleCategory": {
+      "Bike": "Vélo",
+      "Motorbike": "Moto",
+      "Car": "Voiture",
+      "Van": "Camionnette",
+      "Truck": "Camion",
+      "Other": "Autre"
+    },
+    "WeaponCategory": {
+      "Handgun": "Arme de poing",
+      "LongArm": "Arme d'épaule",
+      "Heavy": "Arme lourde",
+      "Melee": "Arme de contact",
+      "Thrown": "Projectile"
+    },
+    "ReloadType": {
+      "Magazine": "Chargeur",
+      "Single": "Balle par balle",
+      "Cylinder": "Barillet",
+      "Other": "Autre"
+    },
+    "AmmoType": {
+      "Normal": "Normale",
+      "Antipersonnel": "Antipersonnelle",
+      "ArmorPiercing": "Perce-blindage",
+      "Shock": "Choc"
+    },
+    "ContactKind": {
+      "Ally": "Allié",
+      "Informant": "Informateur"
+    },
+    "OriginStep": {
+      "Social": "Origine sociale",
+      "Schooling": "Études",
+      "Enlistment": "Entrée au COPS"
+    },
+    "Restriction": {
+      "None": "Libre",
+      "PoliceArmy": "Police ou armée",
+      "CopsIssue": "Dotation COPS"
+    },
+    "Armor": {
+      "Dice": "Protection (dés)",
+      "Flat": "Protection (fixe)",
+      "Equipped": "Portée",
+      "Locations": "Localisations couvertes",
+      "PenaltyDice": "Malus (dés)",
+      "PenaltyScope": "Malus sur",
+      "ScopePhysical": "Actions physiques",
+      "ScopePerception": "Perception"
+    },
+    "Character": {
+      "Rank": "Grade",
+      "Partner": "Partenaire",
+      "TeamLeader": "Chef de groupe",
+      "Languages": "Langues",
+      "LanguagesHint": "Anglais, espagnol…",
+      "LanguagesMax": "maximum"
+    },
+    "Combat": {
+      "Stance": "Attitude",
+      "Initiative": "Initiative (−2 à +2)",
+      "Drawn": "Arme dégainée"
+    },
+    "Common": {
+      "None": "Aucune",
+      "Price": "Prix ($)",
+      "Restricted": "Disponibilité",
+      "Source": "Source"
+    },
+    "Contact": {
+      "Kind": "Type",
+      "Level": "Niveau",
+      "Sector": "Secteur",
+      "MonthlyCost": "Entretien mensuel ($)",
+      "Pressured": "Sous pression",
+      "LinkedActor": "PNJ lié (UUID)",
+      "KnowledgeDomains": "Domaines de connaissance",
+      "DomainsLater": "L'édition des domaines arrive en phase 7."
+    },
+    "Drug": {
+      "ResistanceAttribute": "Résistance : caractéristique",
+      "ResistanceDifficulty": "Résistance : difficulté",
+      "Effects": "Effets",
+      "Duration": "Durée",
+      "Addiction": "Dépendance"
+    },
+    "Gear": {
+      "Quantity": "Quantité",
+      "CopsIssue": "Dotation COPS"
+    },
+    "HitPoints": {
+      "Label": "Points de vie",
+      "Bonus": "Bonus",
+      "MaxHint": "20 + Carrure × 3 + bonus",
+      "BelowHalf": "Moins de la moitié des PV : −1 dé à tous les jets (proposé d'office dans la boîte de jet).",
+      "Short": "PV"
+    },
+    "Identity": {
+      "Badge": "Matricule",
+      "Biography": "Biographie",
+      "BirthDate": "Date de naissance",
+      "DistinctiveFeatures": "Signes particuliers",
+      "FirstName": "Prénom",
+      "Height": "Taille",
+      "LastName": "Nom",
+      "Nickname": "Surnom",
+      "Weight": "Poids"
+    },
+    "Init": {
+      "MacroName": "C.O.P.S. — Initialiser le système",
+      "Reminder": "C.O.P.S. {version} : lancez la macro « C.O.P.S. — Initialiser le système » pour créer ou mettre à jour les compendiums.",
+      "GMOnly": "Seul le MJ peut initialiser le système.",
+      "ReportTitle": "Initialisation de C.O.P.S.",
+      "Pack": "Compendium",
+      "Created": "Créés",
+      "Updated": "Mis à jour",
+      "Unchanged": "Inchangés",
+      "Orphans": "Entrées absentes du catalogue (conservées)",
+      "Duplicates": "Doublons détectés (conservés)",
+      "Done": "Initialisation terminée.",
+      "Failed": "Initialisation incomplète : voir le rapport et la console."
+    },
+    "Money": {
+      "Salary": "Salaire mensuel",
+      "ExtraIncome": "Revenus annexes",
+      "Savings": "Économies"
+    },
+    "Npc": {
+      "Template": "Modèle",
+      "Attacks": "Attaques",
+      "AttackName": "Attaque",
+      "AttackSkill": "Compétence",
+      "Threshold": "Seuil",
+      "ThresholdHint": "Format du livre « Att. 5+/6 » : seuil puis nombre de dés",
+      "Dice": "Dés",
+      "Notes": "Notes",
+      "Armor": "Protections",
+      "Location": "Localisation",
+      "Reactions": "Réactions aux attitudes d'interrogatoire",
+      "Approach": "Attitude",
+      "Modifier": "Modificateur",
+      "Immune": "Immunisé",
+      "ResistanceBonus": "Bonus de résistance",
+      "Affinities": "Affinités",
+      "Aversions": "Déficiences"
+    },
+    "Origin": {
+      "Social": "Origine sociale",
+      "Schooling": "Études",
+      "Enlistment": "Entrée au COPS",
+      "Step": "Étape de création"
+    },
+    "Pack": {
+      "Skills": "C.O.P.S. — Compétences"
+    },
+    "Points": {
+      "Adrenaline": "Points d'adrénaline",
+      "Seniority": "Points d'ancienneté",
+      "AdrenalineShort": "Adrénaline",
+      "SeniorityShort": "Ancienneté"
+    },
+    "Progression": {
+      "Xp": "Points d'expérience",
+      "XpSpent": "Expérience dépensée"
+    },
+    "Relay": {
+      "NoGM": "Aucun MJ connecté : l'action ne peut pas être relayée.",
+      "PingDone": "Relais MJ opérationnel : demande reçue de {name}.",
+      "Refused": "Action « {action} » refusée : {reason}",
+      "Error": {
+        "UnknownAction": "action inconnue",
+        "UnknownUser": "utilisateur inconnu",
+        "NotOwner": "vous n'êtes pas propriétaire",
+        "ImmutableField": "donnée protégée modifiée",
+        "ForbiddenTransition": "transition interdite",
+        "Execution": "erreur d'exécution chez le MJ"
+      }
+    },
+    "Setting": {
+      "simplifiedCombat": {
+        "Name": "Combat simplifié",
+        "Hint": "Règle simplifiée du livre : attitude Normale et initiative 0 pour tous (LdB p. 129)."
+      },
+      "massiveDamage": {
+        "Name": "Option : dommages massifs",
+        "Hint": "Signale toute attaque de 15 dommages ou plus ; la séquelle est décidée par le MJ."
+      },
+      "collateralDamage": {
+        "Name": "Option : dommages collatéraux",
+        "Hint": "Bouton du MJ pour lancer la table des balles perdues."
+      },
+      "overpenetration": {
+        "Name": "Option : « Par où t'es passée »",
+        "Hint": "Gestion des balles traversantes."
+      },
+      "npcRollVisibility": {
+        "Name": "Visibilité des jets de PNJ",
+        "Hint": "Visibilité par défaut, modifiable à chaque jet.",
+        "Public": "Visibles par tous",
+        "Gm": "Réservés au MJ"
+      },
+      "diceColors": {
+        "Name": "Couleurs des dés (Dice So Nice)",
+        "Hint": "Dés blancs, bleus et noirs si le module Dice So Nice est actif."
+      }
+    },
+    "Sheet": {
+      "Character": "Fiche de cops",
+      "Npc": "Fiche de PNJ",
+      "Vehicle": "Fiche de véhicule",
+      "Item": "Fiche d'objet",
+      "Name": "Nom",
+      "Attributes": "Caractéristiques",
+      "AttributeMaxHint": "Plafond actuel (réduit par les séquelles)",
+      "Combat": "Combat",
+      "Identity": "Identité",
+      "Notes": "Notes",
+      "Description": "Description",
+      "AddItem": "Ajouter",
+      "AddRow": "Ajouter une ligne",
+      "DeleteItem": "Supprimer",
+      "DeleteItemTitle": "Supprimer l'objet",
+      "DeleteItemConfirm": "Supprimer « {name} » ?",
+      "NewItem": "Nouveau : {type}",
+      "Empty": "Aucun",
+      "StructuredData": "Données structurées",
+      "StructuredDataHint": "Saisie JSON provisoire, remplacée par des éditeurs dédiés dans les phases suivantes.",
+      "InvalidJson": "JSON invalide pour le champ {field} : valeur conservée.",
+      "Tabs": "Onglets",
+      "Team": "Équipe",
+      "Experience": "Expérience",
+      "Money": "Argent",
+      "Background": "Parcours",
+      "DeleteRow": "Supprimer la ligne"
+    },
+    "Training": {
+      "Key": "Clé du catalogue",
+      "Track": "Filière",
+      "Level": "Niveau",
+      "Nickname": "Surnom",
+      "Times": "Participations",
+      "ChosenAbilities": "Capacités choisies (séparées par des virgules)"
+    },
+    "Vehicle": {
+      "Category": "Catégorie",
+      "Structure": "Points de structure",
+      "Armored": "Blindé",
+      "Profile": "Profil",
+      "Speed": "Vitesse (km/h)",
+      "Acceleration": "Accélération (s)",
+      "SeatsFront": "Places avant",
+      "SeatsBack": "Places arrière",
+      "PoliceOnly": "Réservé à la police",
+      "Special": "Règle spéciale de poursuite",
+      "Damage": "Avaries",
+      "Windshield": "Pare-brise",
+      "Tires": "Pneus crevés",
+      "Brakes": "Freins",
+      "Hood": "Capot",
+      "FuelLeak": "Fuite de carburant (tours restants)",
+      "Gearbox": "Boîte de vitesses",
+      "Occupants": "Occupants",
+      "OccupantsLater": "La gestion des occupants arrive en phase 6.",
+      "Role": {
+        "driver": "Conducteur",
+        "passenger": "Passager"
+      }
+    },
+    "Warning": {
+      "PointsCap": "Adrénaline maximale + ancienneté maximale dépasse 5.",
+      "TooManyLanguages": "Plus de langues que le permettent l'Éducation et le Charme.",
+      "MissingSpecialization": "Spécialisation obligatoire à ce niveau."
+    },
+    "Weapon": {
+      "Category": "Catégorie",
+      "Skill": "Compétence",
+      "AccuracyHint": "Précision",
+      "PowerHint": "Puissance",
+      "StoppingPowerHint": "Force d'arrêt",
+      "BurstHint": "Valeur de rafale courte",
+      "SuppressionHint": "Valeur de couverture",
+      "RateOfFireHint": "Cadence de tir",
+      "Range": "Portée",
+      "Ammo": "Munitions",
+      "Capacity": "Capacité",
+      "Reload": "Chargement",
+      "Loaded": "Munitions engagées",
+      "AmmoType": "Type de munitions",
+      "DamageFlat": "Dommages fixes",
+      "Area": "Zone",
+      "Carry": "Port (holster)",
+      "Special": "Particularités"
+    },
+    "Tab": {
+      "Attributes": "Caractéristiques et compétences",
+      "Combat": "Combat",
+      "Relations": "Relations",
+      "Progression": "Stages et expérience",
+      "Equipment": "Matériel et argent",
+      "Identity": "Identité",
+      "Notes": "Notes",
+      "Profile": "Profil",
+      "Interrogation": "Interrogatoire",
+      "Description": "Description",
+      "Cargo": "Occupants et équipement"
+    },
+    "Roll": {
+      "DialogTitle": "Jet de {name}",
+      "Roll": "Lancer",
+      "Cancel": "Annuler",
+      "Skill": "Compétence",
+      "Attribute": "Caractéristique",
+      "AttributeOnly": "— Caractéristique seule (6+) —",
+      "NoSkill": "— Sans la compétence (10, pas de relance) —",
+      "Direct": "— Seuil et dés donnés —",
+      "DirectDice": "dés",
+      "OutsideSpecialization": "Hors de la spécialisation détenue",
+      "OutsideSpecializationHint": "Seuil du dernier niveau sans spécialisation ; comme sans la compétence si elle est spécialisée dès 9+ (LdB p. 128).",
+      "Difficulty": "Difficulté",
+      "Visibility": "Visibilité",
+      "Modifiers": "Modificateurs",
+      "ModDice": "Dés",
+      "ModDiceHint": "Attitude, initiative, Précision, blessures, malus d'armure…",
+      "ModThreshold": "Seuil",
+      "ModThresholdHint": "Positif = plus difficile (avaries de véhicule, réaction d'un PNJ…)",
+      "ModDifficulty": "Difficulté",
+      "ModDifficultyHint": "Portée, attitude de la cible…",
+      "Auto": {
+        "Wounded": "Moins de la moitié des PV (−1 dé)"
+      },
+      "SpecialDice": "Dés spéciaux",
+      "BlueDice": "Dés bleus",
+      "BlueDiceHint": "Dés de stage : une réussite compte double ; sa relance n'ajoute qu'une réussite.",
+      "BlackDice": "Dés noirs",
+      "BlackDiceHint": "Dés de risque en poursuite : chaque échec compte pour un crash test.",
+      "Melee": "Corps à corps (égalité d'au moins une réussite : les deux se touchent)",
+      "PreviewLine": "{white} dé(s) blanc(s), {blue} bleu(s), {black} noir(s) à {threshold}+ ; difficulté {difficulty}.",
+      "NoExplosion": "pas de relance des 10",
+      "NoChance": "Aucun dé : aucune chance de réussite.",
+      "Reason": {
+        "skill": "niveau de compétence",
+        "attribute": "jet de caractéristique",
+        "direct": "seuil donné",
+        "noSkill": "sans la compétence",
+        "outsideSpecialization": "hors spécialisation",
+        "outsideSpecializationNoSkill": "hors spécialisation, comme sans la compétence"
+      },
+      "Private": "Jet secret.",
+      "Reroll": "Relance d'un 10",
+      "Successes": "Réussites",
+      "Margin": "Marge",
+      "CrashTests": "Crash tests",
+      "Success": "Réussite",
+      "Failure": "Échec",
+      "Oppose": "S'opposer",
+      "OpposingTo": "Opposition à",
+      "OppositionAgainst": "Opposition à",
+      "NoResponder": "Sélectionnez un jeton ou attribuez-vous un personnage pour vous opposer.",
+      "Opposition": {
+        "a": "Le jet d'origine l'emporte",
+        "b": "Ce jet l'emporte",
+        "both": "Les deux se touchent (marge 0)",
+        "none": "Personne ne l'emporte"
+      },
+      "RollAttribute": "Jet de caractéristique (6+)",
+      "RollSkill": "Lancer la compétence",
+      "RollAttack": "Lancer l'attaque"
+    }
+  }
+}

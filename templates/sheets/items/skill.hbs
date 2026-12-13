@@ -1,0 +1,21 @@
+<div class="cops-grid cops-grid-3">
+  <label>{{localize "COPS.Skill.Key"}}
+    <select name="system.key" {{disabled (not editable)}}><option value="">—</option>{{selectOptions config.skills selected=source.key localize=true}}</select>
+  </label>
+  <label>{{localize "COPS.Skill.Level"}}
+    <select name="system.level" data-dtype="Number" {{disabled (not editable)}}>{{selectOptions levels selected=source.level}}</select>
+  </label>
+  <label>{{localize "COPS.Skill.DefaultAttribute"}}
+    <select name="system.defaultAttribute" {{disabled (not editable)}}>{{selectOptions config.attributes selected=source.defaultAttribute localize=true}}</select>
+  </label>
+  <label>{{localize "COPS.Skill.SpecializationFrom"}}
+    <select name="system.specializationFrom" data-dtype="Number" {{disabled (not editable)}}><option value="">{{localize "COPS.Common.None"}}</option>{{selectOptions levels selected=source.specializationFrom}}</select>
+  </label>
+  <label>{{localize "COPS.Skill.Specialization"}}
+    <input type="text" name="system.specialization" value="{{source.specialization}}" list="cops-spec-{{item.id}}" {{disabled (not editable)}}>
+    <datalist id="cops-spec-{{item.id}}">{{#each source.specializationOptions as |o|}}<option value="{{o}}"></option>{{/each}}</datalist>
+  </label>
+  <label class="cops-checkbox"><input type="checkbox" name="system.adrenalineAllowed" {{checked source.adrenalineAllowed}} {{disabled (not editable)}}> {{localize "COPS.Skill.AdrenalineAllowed"}}</label>
+</div>
+<label>{{localize "COPS.Skill.SpecializationOptions"}} <input type="text" name="listsText.specializationOptions" value="{{listsText.specializationOptions}}" {{disabled (not editable)}}></label>
+{{#if system.missingSpecialization}}<p class="cops-warning"><i class="fa-solid fa-triangle-exclamation"></i> {{localize "COPS.Warning.MissingSpecialization"}}</p>{{/if}}

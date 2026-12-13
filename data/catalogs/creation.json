@@ -1,0 +1,215 @@
+{
+  "startingSkills": [
+    {
+      "key": "longArms",
+      "threshold": 8
+    },
+    {
+      "key": "meleeWeapons",
+      "threshold": 8
+    },
+    {
+      "key": "handguns",
+      "threshold": 7
+    },
+    {
+      "key": "athletics",
+      "threshold": 7
+    },
+    {
+      "key": "bureaucracy",
+      "threshold": 8
+    },
+    {
+      "key": "driving",
+      "spec": "Voiture",
+      "threshold": 7
+    },
+    {
+      "key": "closeCombat",
+      "spec": "au choix",
+      "threshold": 7
+    },
+    {
+      "key": "stealth",
+      "threshold": 7
+    },
+    {
+      "key": "computers",
+      "threshold": 7
+    },
+    {
+      "key": "copInstinct",
+      "threshold": 9
+    },
+    {
+      "key": "firstAid",
+      "threshold": 8
+    },
+    {
+      "key": "crimeScene",
+      "threshold": 7
+    },
+    {
+      "choiceOf": [
+        "eloquence",
+        "intimidation",
+        "rhetoric"
+      ],
+      "threshold": 7
+    }
+  ],
+  "origins": [
+    {
+      "seedKey": "origin.ghetto",
+      "name": "Enfant du ghetto"
+    },
+    {
+      "seedKey": "origin.worker",
+      "name": "Fils d'ouvrier"
+    },
+    {
+      "seedKey": "origin.daddy",
+      "name": "Fils à papa"
+    },
+    {
+      "seedKey": "origin.rich",
+      "name": "Gosse de riches"
+    },
+    {
+      "seedKey": "origin.exotic",
+      "name": "Exotique"
+    }
+  ],
+  "schooling": {
+    "rule": "2 points : −1 au seuil d'une compétence possédée par point, ou acquisition d'une compétence absente à 9+ pour 1 point ; jamais mieux que 5+ à la création",
+    "options": [
+      {
+        "seedKey": "schooling.street",
+        "name": "La rue",
+        "skills": [
+          "meleeWeapons",
+          "handguns",
+          "athletics",
+          "mechanics"
+        ],
+        "relation": {
+          "level": 1,
+          "sectors": [
+            "gang",
+            "organisme social",
+            "petit commerce"
+          ]
+        }
+      },
+      {
+        "seedKey": "schooling.minimal",
+        "name": "Éducation minimale",
+        "skills": [
+          "athletics",
+          "driving",
+          "knowledge",
+          "closeCombat"
+        ],
+        "relation": {
+          "level": 1,
+          "sectors": [
+            "administration",
+            "association de quartier",
+            "petit commerce"
+          ]
+        }
+      },
+      {
+        "seedKey": "schooling.highschool",
+        "name": "Lycée",
+        "skills": [
+          "athletics",
+          "knowledge",
+          "computers",
+          "rhetoric"
+        ],
+        "relation": {
+          "level": 1,
+          "sectors": [
+            "avocat",
+            "journaliste",
+            "administration"
+          ]
+        }
+      },
+      {
+        "seedKey": "schooling.university",
+        "name": "Études supérieures",
+        "skills": [
+          "knowledge",
+          "electronics",
+          "computers",
+          "medicine",
+          "psychology"
+        ],
+        "relation": {
+          "level": 1,
+          "sectors": [
+            "haute finance",
+            "cabinet d'avocat",
+            "direction de presse"
+          ]
+        },
+        "status": "À RELIRE (OCR)"
+      },
+      {
+        "seedKey": "schooling.exotic",
+        "name": "Exotique",
+        "skills": "choix du MJ",
+        "relation": {
+          "level": 1,
+          "sectors": "libre"
+        },
+        "status": "À RELIRE (OCR)"
+      }
+    ]
+  },
+  "entryPaths": [
+    {
+      "seedKey": "entry.sport",
+      "name": "Sportif",
+      "seniority": 0,
+      "adrenaline": 2,
+      "relationSectors": [
+        "journalistes",
+        "finance",
+        "parti politique"
+      ]
+    },
+    {
+      "seedKey": "entry.piston",
+      "name": "Piston",
+      "seniority": 2,
+      "adrenaline": 0,
+      "relationPoints": 2,
+      "relationSectors": [
+        "parti politique",
+        "cadres",
+        "services du LAPD"
+      ]
+    },
+    {
+      "seedKey": "entry.exotic",
+      "name": "Exotique",
+      "relationPoints": 2,
+      "split": {
+        "seniorityPlusAdrenaline": 2
+      }
+    }
+  ],
+  "extraRelations": {
+    "freePoints": 2,
+    "maxLevel4": 2
+  },
+  "startingTrainings": {
+    "count": 2,
+    "level": 1,
+    "prerequisitesEnforced": true
+  }
+}

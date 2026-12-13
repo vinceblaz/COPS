@@ -1,0 +1,29 @@
+<section class="tab cops-tab {{tab.cssClass}}" data-group="primary" data-tab="identity">
+  <section class="cops-block cops-identity">
+    <h2>{{localize "COPS.Sheet.Identity"}}</h2>
+    <div class="cops-grid cops-grid-3">
+      <label>{{localize "COPS.Identity.FirstName"}} <input type="text" name="system.identity.firstName" value="{{source.identity.firstName}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Identity.LastName"}} <input type="text" name="system.identity.lastName" value="{{source.identity.lastName}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Identity.BirthDate"}} <input type="text" name="system.identity.birthDate" value="{{source.identity.birthDate}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Identity.Height"}} <input type="text" name="system.identity.height" value="{{source.identity.height}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Identity.Weight"}} <input type="text" name="system.identity.weight" value="{{source.identity.weight}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Identity.DistinctiveFeatures"}} <input type="text" name="system.identity.distinctiveFeatures" value="{{source.identity.distinctiveFeatures}}" {{disabled (not editable)}}></label>
+    </div>
+    <label>{{localize "COPS.Character.Languages"}} ({{localize "COPS.Character.LanguagesMax"}} {{system.languagesMax}})
+      <input type="text" name="languagesText" value="{{languagesText}}" placeholder="{{localize "COPS.Character.LanguagesHint"}}" {{disabled (not editable)}}>
+    </label>
+  </section>
+  <section class="cops-block">
+    <h2>{{localize "COPS.Sheet.Background"}}</h2>
+    <div class="cops-grid cops-grid-3">
+      <label>{{localize "COPS.Origin.Social"}} <input type="text" name="system.origin.social" value="{{source.origin.social}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Origin.Schooling"}} <input type="text" name="system.origin.schooling" value="{{source.origin.schooling}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Origin.Enlistment"}} <input type="text" name="system.origin.enlistment" value="{{source.origin.enlistment}}" {{disabled (not editable)}}></label>
+    </div>
+  </section>
+  {{> "systems/cops/templates/partials/item-list.hbs" group=groups.origin editable=editable}}
+  <section class="cops-block">
+    <h2>{{localize "COPS.Identity.Biography"}}</h2>
+    <prose-mirror name="system.identity.biography" value="{{source.identity.biography}}" button="true" toggled="false">{{{enriched.biography}}}</prose-mirror>
+  </section>
+</section>

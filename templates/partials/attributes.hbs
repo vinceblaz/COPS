@@ -1,0 +1,16 @@
+<section class="cops-block cops-attributes">
+  <h2>{{localize "COPS.Sheet.Attributes"}}</h2>
+  <div class="cops-grid cops-grid-7">
+    {{#each config.attributes as |label key|}}
+    <div class="cops-attribute">
+      <label for="{{@root.actor.uuid}}-{{key}}">
+        <a class="cops-roll-link" data-action="rollAttribute" data-attribute="{{key}}" data-tooltip="COPS.Roll.RollAttribute"><i class="fa-solid fa-dice-d10"></i> {{localize label}}</a>
+      </label>
+      <input id="{{@root.actor.uuid}}-{{key}}" type="number" name="system.attributes.{{key}}.value" value="{{lookup (lookup @root.source.attributes key) "value"}}" min="1" max="5" step="1" {{disabled (not @root.editable)}}>
+      <span class="cops-muted" data-tooltip="COPS.Sheet.AttributeMaxHint">
+        max <input class="cops-small" type="number" name="system.attributes.{{key}}.max" value="{{lookup (lookup @root.source.attributes key) "max"}}" min="1" max="5" step="1" {{disabled (not @root.editable)}}>
+      </span>
+    </div>
+    {{/each}}
+  </div>
+</section>

@@ -1,0 +1,349 @@
+{
+  "_meta": {
+    "source": "Livre de base C.O.P.S., p. 122-127 (liste des compétences)",
+    "note": "specializationFrom : niveau à partir duquel la spécialisation est obligatoire (5 = exigée à 5+, 4+, 3+, 2+) ; null = aucune. Descriptions saisies en phase 11 (contenus)."
+  },
+  "items": [
+    {
+      "seedKey": "skill.longArms",
+      "key": "longArms",
+      "name": "Arme d'épaule",
+      "defaultAttribute": "coordination",
+      "specializationFrom": 5,
+      "specializationOptions": [
+        "Fusil à lunette",
+        "Fusil",
+        "Fusil à pompe"
+      ],
+      "adrenalineAllowed": true,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.meleeWeapons",
+      "key": "meleeWeapons",
+      "name": "Arme de contact",
+      "defaultAttribute": "reflexes",
+      "specializationFrom": 6,
+      "specializationOptions": [
+        "Couteau",
+        "Matraque",
+        "Arme exotique"
+      ],
+      "adrenalineAllowed": true,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.handguns",
+      "key": "handguns",
+      "name": "Arme de poing",
+      "defaultAttribute": "coordination",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": true,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.heavyWeapons",
+      "key": "heavyWeapons",
+      "name": "Arme lourde",
+      "defaultAttribute": "build",
+      "specializationFrom": 9,
+      "specializationOptions": [
+        "Mitrailleuse",
+        "Lance-roquettes",
+        "Lance-flammes"
+      ],
+      "adrenalineAllowed": true,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.athletics",
+      "key": "athletics",
+      "name": "Athlétisme",
+      "defaultAttribute": "build",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": true,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.bureaucracy",
+      "key": "bureaucracy",
+      "name": "Bureaucratie",
+      "defaultAttribute": "cool",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.driving",
+      "key": "driving",
+      "name": "Conduite",
+      "defaultAttribute": "coordination",
+      "specializationFrom": 8,
+      "specializationOptions": [
+        "Voiture",
+        "Moto",
+        "Camion",
+        "Chenillé"
+      ],
+      "adrenalineAllowed": true,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.knowledge",
+      "key": "knowledge",
+      "name": "Connaissance",
+      "defaultAttribute": "education",
+      "specializationFrom": 9,
+      "specializationOptions": [
+        "Au choix du joueur"
+      ],
+      "adrenalineAllowed": false,
+      "freeSpecialization": true,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.closeCombat",
+      "key": "closeCombat",
+      "name": "Corps à corps",
+      "defaultAttribute": "reflexes",
+      "specializationFrom": 7,
+      "specializationOptions": [
+        "Coups",
+        "Projections",
+        "Immobilisations"
+      ],
+      "adrenalineAllowed": true,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.disguise",
+      "key": "disguise",
+      "name": "Déguisement",
+      "defaultAttribute": "perception",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.stealth",
+      "key": "stealth",
+      "name": "Discrétion",
+      "defaultAttribute": "coordination",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127",
+      "review": "caractéristique associée lue sur une reconnaissance de caractères partielle, à confirmer"
+    },
+    {
+      "seedKey": "skill.electronics",
+      "key": "electronics",
+      "name": "Électronique",
+      "defaultAttribute": "education",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.eloquence",
+      "key": "eloquence",
+      "name": "Éloquence",
+      "defaultAttribute": "charm",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.forgery",
+      "key": "forgery",
+      "name": "Falsification",
+      "defaultAttribute": "perception",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.computers",
+      "key": "computers",
+      "name": "Informatique",
+      "defaultAttribute": "education",
+      "specializationFrom": 5,
+      "specializationOptions": [
+        "Piratage",
+        "Programmation"
+      ],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.copInstinct",
+      "key": "copInstinct",
+      "name": "Instinct de flic",
+      "defaultAttribute": "perception",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127",
+      "review": "caractéristique associée lue sur une reconnaissance de caractères partielle, à confirmer"
+    },
+    {
+      "seedKey": "skill.intimidation",
+      "key": "intimidation",
+      "name": "Intimidation",
+      "defaultAttribute": "cool",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.gambling",
+      "key": "gambling",
+      "name": "Jeu",
+      "defaultAttribute": "cool",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.throwing",
+      "key": "throwing",
+      "name": "Lancer",
+      "defaultAttribute": "coordination",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": true,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.mechanics",
+      "key": "mechanics",
+      "name": "Mécanique",
+      "defaultAttribute": "coordination",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127",
+      "review": "caractéristique associée lue sur une reconnaissance de caractères partielle, à confirmer"
+    },
+    {
+      "seedKey": "skill.medicine",
+      "key": "medicine",
+      "name": "Médecine",
+      "defaultAttribute": "education",
+      "specializationFrom": 6,
+      "specializationOptions": [
+        "Chirurgie",
+        "Pharmacologie",
+        "Médecine légale"
+      ],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.piloting",
+      "key": "piloting",
+      "name": "Pilotage",
+      "defaultAttribute": "coordination",
+      "specializationFrom": 9,
+      "specializationOptions": [
+        "Patrouilleur maritime",
+        "Hélicoptère",
+        "Hovercraft",
+        "Avion"
+      ],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.firstAid",
+      "key": "firstAid",
+      "name": "Premiers secours",
+      "defaultAttribute": "coordination",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127",
+      "review": "caractéristique associée lue sur une reconnaissance de caractères partielle, à confirmer"
+    },
+    {
+      "seedKey": "skill.psychology",
+      "key": "psychology",
+      "name": "Psychologie",
+      "defaultAttribute": "perception",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.rhetoric",
+      "key": "rhetoric",
+      "name": "Rhétorique",
+      "defaultAttribute": "education",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.crimeScene",
+      "key": "crimeScene",
+      "name": "Scène de crime",
+      "defaultAttribute": "perception",
+      "specializationFrom": null,
+      "specializationOptions": [],
+      "adrenalineAllowed": false,
+      "description": "",
+      "source": "LdB p. 122-127"
+    },
+    {
+      "seedKey": "skill.burstFire",
+      "key": "burstFire",
+      "name": "Tir en rafales",
+      "defaultAttribute": "coordination",
+      "specializationFrom": 7,
+      "specializationOptions": [
+        "Arme d'épaule",
+        "Arme de poing"
+      ],
+      "adrenalineAllowed": true,
+      "capKey": "weaponSkillBySpecialization",
+      "description": "",
+      "source": "LdB p. 122-127"
+    }
+  ]
+}

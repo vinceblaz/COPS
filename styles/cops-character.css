@@ -1,0 +1,5 @@
+/* C.O.P.S. — fiche de cops. */
+.cops-character .cops-attribute { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cops-character .cops-attribute > input { width: 3em; text-align: center; font-size: 1.2em; }
+.cops-character fieldset { border: 1px solid var(--cops-border); padding: 0.25rem 0.5rem; }
+.cops-character fieldset > input[type="number"] { width: 3.5em; }

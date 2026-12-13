@@ -1,0 +1,29 @@
+<div class="cops-sheet-body cops-item-{{item.type}}">
+  <header class="cops-sheet-header">
+    <img class="cops-item-portrait" src="{{item.img}}" data-edit="img" data-action="editImage" alt="{{item.name}}" width="64" height="64">
+    <div class="cops-header-fields">
+      <input class="cops-name" type="text" name="name" value="{{item.name}}" placeholder="{{localize "COPS.Sheet.Name"}}" {{disabled (not editable)}}>
+      <span class="cops-muted">{{localize (concat "TYPES.Item." item.type)}}</span>
+    </div>
+  </header>
+
+  <section class="cops-block cops-item-fields">
+    {{> (lookup this "typePartial")}}
+  </section>
+
+  {{#if jsonFields.length}}
+  <section class="cops-block cops-json-fields">
+    <h3>{{localize "COPS.Sheet.StructuredData"}}</h3>
+    <p class="cops-muted">{{localize "COPS.Sheet.StructuredDataHint"}}</p>
+    {{#each jsonFields as |f|}}
+      <label>{{f.key}}<textarea name="json.{{f.key}}" rows="4" {{disabled (not @root.editable)}}>{{f.text}}</textarea></label>
+    {{/each}}
+  </section>
+  {{/if}}
+
+  <section class="cops-block">
+    <label>{{localize "COPS.Common.Source"}} <input type="text" name="system.source" value="{{source.source}}" placeholder="LdB p. …" {{disabled (not editable)}}></label>
+    <h3>{{localize "COPS.Sheet.Description"}}</h3>
+    <prose-mirror name="system.description" value="{{source.description}}" button="true" toggled="false">{{{enrichedDescription}}}</prose-mirror>
+  </section>
+</div>

@@ -1,0 +1,5 @@
+/* C.O.P.S. — boîtes de dialogue (défilement : D-028). */
+.cops-roll-dialog .window-content { max-height: 80vh; overflow-y: auto; }
+.cops-roll-dialog .cops-roll-form { display: flex; flex-direction: column; gap: 0.4rem; }
+.cops-roll-dialog .cops-roll-preview { border: 1px solid #1f3a5f; border-radius: 4px; padding: 0.3rem 0.5rem; background: rgba(31, 58, 95, 0.06); }
+.cops-roll-dialog fieldset { border: 1px solid #c9c9c9; padding: 0.25rem 0.5rem; }

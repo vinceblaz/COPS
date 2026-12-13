@@ -1,0 +1,61 @@
+{
+  "id": "cops",
+  "title": "C.O.P.S. (non officiel)",
+  "description": "Système Foundry VTT pour C.O.P.S. (Oriflam). Œuvre de fan non officielle, non approuvée par l'éditeur ni par les auteurs. Aucune illustration du livre n'est incluse ; le livre de base est nécessaire pour jouer.",
+  "version": "0.2.0",
+  "license": "LICENSE",
+  "socket": true,
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "authors": [
+    {
+      "name": "Vincent Blazy",
+      "url": "https://github.com/vinceblaz"
+    }
+  ],
+  "esmodules": [
+    "src/system.mjs"
+  ],
+  "styles": [
+    "styles/cops-base.css",
+    "styles/cops-character.css",
+    "styles/cops-npc.css",
+    "styles/cops-vehicle.css",
+    "styles/cops-items.css",
+    "styles/cops-chat.css",
+    "styles/cops-combat.css",
+    "styles/cops-dialogs.css",
+    "styles/cops-apps.css"
+  ],
+  "languages": [
+    {
+      "lang": "fr",
+      "name": "Français",
+      "path": "lang/fr.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": { "htmlFields": ["identity.biography", "notes"] },
+      "npc": { "htmlFields": ["description"] },
+      "vehicle": { "htmlFields": ["description"] }
+    },
+    "Item": {
+      "skill": { "htmlFields": ["description"] },
+      "weapon": { "htmlFields": ["description"] },
+      "armor": { "htmlFields": ["description"] },
+      "training": { "htmlFields": ["description"] },
+      "contact": { "htmlFields": ["description"] },
+      "origin": { "htmlFields": ["description"] },
+      "gear": { "htmlFields": ["description"] },
+      "drug": { "htmlFields": ["description"] }
+    }
+  },
+  "primaryTokenAttribute": "hitPoints",
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  }
+}

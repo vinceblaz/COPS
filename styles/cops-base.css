@@ -1,0 +1,54 @@
+/* C.O.P.S. — socle commun. Fiches brutes de la phase 1 : la charte graphique arrive en phase 10. */
+.cops.cops-sheet {
+  --cops-accent: #1f3a5f;
+  --cops-warning: #b35c00;
+  --cops-muted: #6b6b6b;
+  --cops-border: #c9c9c9;
+}
+.cops .cops-sheet-body { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.25rem; }
+.cops .cops-sheet-header { display: flex; gap: 0.75rem; align-items: flex-start; }
+.cops .cops-portrait { flex: 0 0 96px; height: 96px; object-fit: cover; border: 1px solid var(--cops-border); cursor: pointer; }
+.cops .cops-item-portrait { flex: 0 0 64px; height: 64px; object-fit: cover; border: 1px solid var(--cops-border); cursor: pointer; }
+.cops .cops-header-fields { flex: 1; display: flex; flex-direction: column; gap: 0.35rem; }
+.cops .cops-name { font-size: 1.5em; height: auto; font-weight: bold; }
+.cops .cops-block { border: 1px solid var(--cops-border); border-radius: 4px; padding: 0.4rem 0.6rem; }
+.cops h2 { font-size: 1.1em; margin: 0 0 0.35rem; border-bottom: 1px solid var(--cops-accent); color: var(--cops-accent); }
+.cops h3 { font-size: 1em; margin: 0.25rem 0; }
+.cops .cops-grid { display: grid; gap: 0.4rem 0.75rem; align-items: end; }
+.cops .cops-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cops .cops-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cops .cops-grid-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cops label { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.9em; }
+.cops label.cops-checkbox, .cops label.cops-inline { flex-direction: row; align-items: center; gap: 0.3rem; }
+.cops .cops-pair { display: flex; align-items: center; gap: 0.25rem; }
+.cops .cops-row { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.25rem; }
+.cops input.cops-small, .cops .cops-inline input[type="number"] { width: 3.5em; flex: 0 0 auto; }
+.cops .cops-muted { color: var(--cops-muted); font-size: 0.85em; }
+.cops .cops-warning { color: var(--cops-warning); }
+.cops .cops-warnings { list-style: none; margin: 0; padding: 0.3rem 0.6rem; border: 1px solid var(--cops-warning); color: var(--cops-warning); border-radius: 4px; }
+.cops .cops-derived { font-weight: bold; }
+.cops .cops-icon-button { flex: 0 0 auto; width: 1.8em; height: 1.8em; padding: 0; line-height: 1; }
+.cops .cops-table { width: 100%; border-collapse: collapse; font-size: 0.85em; }
+.cops .cops-table th { text-align: left; }
+.cops .cops-table input, .cops .cops-table select { width: 100%; min-width: 2.5em; }
+.cops prose-mirror { min-height: 6rem; }
+
+/* Défilement et onglets (D-028) : en-tête et onglets fixes, contenu de l'onglet défilant.
+   Toute nouvelle fenêtre du système suit ce modèle. */
+.cops.cops-sheet .window-content { display: flex; flex-direction: column; overflow: hidden; padding: 0.5rem; gap: 0.4rem; }
+.cops.cops-sheet .window-content > .cops-sheet-header,
+.cops.cops-sheet .window-content > .cops-tabs { flex: 0 0 auto; }
+.cops.cops-sheet .window-content > .cops-tab,
+.cops.cops-sheet .window-content > .cops-sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: 0.25rem; }
+.cops .cops-tab { display: flex; flex-direction: column; gap: 0.5rem; }
+.cops .cops-tab:not(.active) { display: none; }
+.cops .cops-tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; border-bottom: 1px solid var(--cops-accent); padding-bottom: 0.25rem; }
+.cops .cops-tabs .item { padding: 0.2rem 0.55rem; border-radius: 4px 4px 0 0; cursor: pointer; white-space: nowrap; }
+.cops .cops-tabs .item.active { background: var(--cops-accent); color: #fff; }
+.cops .cops-resources-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.cops .cops-resource { display: flex; align-items: center; gap: 0.25rem; }
+.cops .cops-resource input { width: 3.2em; }
+.cops .cops-resource-label { font-weight: bold; }
+.cops .cops-compact { margin: 0; }
+.cops .cops-roll-link { cursor: pointer; }
+.cops .cops-roll-link:hover { text-shadow: 0 0 4px var(--cops-accent); }

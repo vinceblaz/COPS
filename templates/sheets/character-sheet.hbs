@@ -1,0 +1,111 @@
+<div class="cops-sheet-body">
+  <header class="cops-sheet-header">
+    <img class="cops-portrait" src="{{actor.img}}" data-edit="img" data-action="editImage" alt="{{actor.name}}" width="96" height="96">
+    <div class="cops-header-fields">
+      <input class="cops-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize "COPS.Sheet.Name"}}" {{disabled (not editable)}}>
+      <div class="cops-grid cops-grid-3">
+        <label>{{localize "COPS.Character.Rank"}} <input type="text" name="system.rank" value="{{source.rank}}" {{disabled (not editable)}}></label>
+        <label>{{localize "COPS.Identity.Badge"}} <input type="text" name="system.identity.badge" value="{{source.identity.badge}}" {{disabled (not editable)}}></label>
+        <label>{{localize "COPS.Identity.Nickname"}} <input type="text" name="system.identity.nickname" value="{{source.identity.nickname}}" {{disabled (not editable)}}></label>
+      </div>
+    </div>
+  </header>
+
+  {{#if warnings.length}}
+  <ul class="cops-warnings">
+    {{#each warnings as |w|}}<li><i class="fa-solid fa-triangle-exclamation"></i> {{localize w}}</li>{{/each}}
+  </ul>
+  {{/if}}
+
+  {{> "systems/cops/templates/partials/attributes.hbs"}}
+
+  <section class="cops-block cops-resources">
+    <h2>{{localize "COPS.Sheet.Resources"}}</h2>
+    <div class="cops-grid cops-grid-3">
+      <fieldset>
+        <legend>{{localize "COPS.HitPoints.Label"}}</legend>
+        <input type="number" name="system.hitPoints.value" value="{{source.hitPoints.value}}" step="1" {{disabled (not editable)}}>
+        / <span class="cops-derived" data-tooltip="COPS.HitPoints.MaxHint">{{system.hitPoints.max}}</span>
+        <label class="cops-muted">{{localize "COPS.HitPoints.Bonus"}} <input class="cops-small" type="number" name="system.hitPoints.bonus" value="{{source.hitPoints.bonus}}" step="1" {{disabled (not editable)}}></label>
+        {{#if system.belowHalf}}<p class="cops-warning">{{localize "COPS.HitPoints.BelowHalf"}}</p>{{/if}}
+      </fieldset>
+      <fieldset>
+        <legend>{{localize "COPS.Points.Adrenaline"}}</legend>
+        <input type="number" name="system.adrenaline.value" value="{{source.adrenaline.value}}" min="0" step="1" {{disabled (not editable)}}>
+        / <input class="cops-small" type="number" name="system.adrenaline.max" value="{{source.adrenaline.max}}" min="0" step="1" {{disabled (not editable)}}>
+      </fieldset>
+      <fieldset>
+        <legend>{{localize "COPS.Points.Seniority"}}</legend>
+        <input type="number" name="system.seniority.value" value="{{source.seniority.value}}" min="0" step="1" {{disabled (not editable)}}>
+        / <input class="cops-small" type="number" name="system.seniority.max" value="{{source.seniority.max}}" min="0" step="1" {{disabled (not editable)}}>
+      </fieldset>
+    </div>
+    <div class="cops-grid cops-grid-3">
+      <label>{{localize "COPS.Character.Partner"}}
+        <select name="system.partner" {{disabled (not editable)}}>
+          <option value="">—</option>
+          {{selectOptions partners selected=source.partner valueAttr="value" labelAttr="label"}}
+        </select>
+      </label>
+      <label class="cops-checkbox"><input type="checkbox" name="system.teamLeader" {{checked source.teamLeader}} {{disabled (not editable)}}> {{localize "COPS.Character.TeamLeader"}}</label>
+      <label>{{localize "COPS.Character.Languages"}} ({{system.languagesMax}})
+        <input type="text" name="languagesText" value="{{languagesText}}" placeholder="{{localize "COPS.Character.LanguagesHint"}}" {{disabled (not editable)}}>
+      </label>
+    </div>
+  </section>
+
+  <section class="cops-block cops-combat-state">
+    <h2>{{localize "COPS.Sheet.Combat"}}</h2>
+    <div class="cops-grid cops-grid-3">
+      <label>{{localize "COPS.Combat.Stance"}}
+        <select name="system.combat.stance" {{disabled (not editable)}}>{{selectOptions config.stances selected=source.combat.stance localize=true}}</select>
+      </label>
+      <label>{{localize "COPS.Combat.Initiative"}}
+        <input type="number" name="system.combat.initiative" value="{{source.combat.initiative}}" min="-2" max="2" step="1" {{disabled (not editable)}}>
+      </label>
+      <label class="cops-checkbox"><input type="checkbox" name="system.combat.drawn" {{checked source.combat.drawn}} {{disabled (not editable)}}> {{localize "COPS.Combat.Drawn"}}</label>
+    </div>
+  </section>
+
+  {{> "systems/cops/templates/partials/item-list.hbs" group=(lookup itemTypes 0) editable=editable}}
+  <div class="cops-grid cops-grid-2">
+    {{#each itemTypes as |group i|}}{{#if i}}
+      {{> "systems/cops/templates/partials/item-list.hbs" group=group editable=@root.editable}}
+    {{/if}}{{/each}}
+  </div>
+
+  <section class="cops-block cops-identity">
+    <h2>{{localize "COPS.Sheet.Identity"}}</h2>
+    <div class="cops-grid cops-grid-3">
+      <label>{{localize "COPS.Identity.FirstName"}} <input type="text" name="system.identity.firstName" value="{{source.identity.firstName}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Identity.LastName"}} <input type="text" name="system.identity.lastName" value="{{source.identity.lastName}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Identity.BirthDate"}} <input type="text" name="system.identity.birthDate" value="{{source.identity.birthDate}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Identity.Height"}} <input type="text" name="system.identity.height" value="{{source.identity.height}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Identity.Weight"}} <input type="text" name="system.identity.weight" value="{{source.identity.weight}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Identity.DistinctiveFeatures"}} <input type="text" name="system.identity.distinctiveFeatures" value="{{source.identity.distinctiveFeatures}}" {{disabled (not editable)}}></label>
+    </div>
+    <div class="cops-grid cops-grid-3">
+      <label>{{localize "COPS.Origin.Social"}} <input type="text" name="system.origin.social" value="{{source.origin.social}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Origin.Schooling"}} <input type="text" name="system.origin.schooling" value="{{source.origin.schooling}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Origin.Enlistment"}} <input type="text" name="system.origin.enlistment" value="{{source.origin.enlistment}}" {{disabled (not editable)}}></label>
+    </div>
+    <h3>{{localize "COPS.Identity.Biography"}}</h3>
+    <prose-mirror name="system.identity.biography" value="{{source.identity.biography}}" button="true" toggled="false" {{#unless editable}}disabled{{/unless}}>{{{enriched.biography}}}</prose-mirror>
+  </section>
+
+  <section class="cops-block cops-money">
+    <h2>{{localize "COPS.Sheet.MoneyAndProgression"}}</h2>
+    <div class="cops-grid cops-grid-3">
+      <label>{{localize "COPS.Money.Salary"}} <input type="number" name="system.money.salary" value="{{source.money.salary}}" min="0" step="1" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Money.ExtraIncome"}} <input type="number" name="system.money.extraIncome" value="{{source.money.extraIncome}}" step="1" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Money.Savings"}} <input type="number" name="system.money.savings" value="{{source.money.savings}}" step="1" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Progression.Xp"}} <input type="number" name="system.progression.xp" value="{{source.progression.xp}}" min="0" step="1" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Progression.XpSpent"}} <input type="number" name="system.progression.xpSpent" value="{{source.progression.xpSpent}}" min="0" step="1" {{disabled (not editable)}}></label>
+    </div>
+  </section>
+
+  <section class="cops-block cops-notes">
+    <h2>{{localize "COPS.Sheet.Notes"}}</h2>
+    <prose-mirror name="system.notes" value="{{source.notes}}" button="true" toggled="false" {{#unless editable}}disabled{{/unless}}>{{{enriched.notes}}}</prose-mirror>
+  </section>
+</div>

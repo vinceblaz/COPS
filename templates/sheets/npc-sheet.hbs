@@ -1,0 +1,127 @@
+<div class="cops-sheet-body">
+  <header class="cops-sheet-header">
+    <img class="cops-portrait" src="{{actor.img}}" data-edit="img" data-action="editImage" alt="{{actor.name}}" width="96" height="96">
+    <div class="cops-header-fields">
+      <input class="cops-name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize "COPS.Sheet.Name"}}" {{disabled (not editable)}}>
+      <div class="cops-grid cops-grid-3">
+        <label>{{localize "COPS.Npc.Template"}}
+          <select name="system.template" {{disabled (not editable)}}>{{selectOptions config.npcTemplates selected=source.template localize=true}}</select>
+        </label>
+        <label>{{localize "COPS.HitPoints.Label"}}
+          <span class="cops-pair">
+            <input type="number" name="system.hitPoints.value" value="{{source.hitPoints.value}}" step="1" {{disabled (not editable)}}>
+            / <input type="number" name="system.hitPoints.max" value="{{source.hitPoints.max}}" min="0" step="1" {{disabled (not editable)}}>
+          </span>
+        </label>
+        <label>{{localize "COPS.Points.Adrenaline"}}
+          <span class="cops-pair">
+            <input type="number" name="system.adrenaline.value" value="{{source.adrenaline.value}}" min="0" step="1" {{disabled (not editable)}}>
+            / <input type="number" name="system.adrenaline.max" value="{{source.adrenaline.max}}" min="0" step="1" {{disabled (not editable)}}>
+          </span>
+        </label>
+      </div>
+      {{#if system.belowHalf}}<p class="cops-warning">{{localize "COPS.HitPoints.BelowHalf"}}</p>{{/if}}
+    </div>
+  </header>
+
+  {{> "systems/cops/templates/partials/attributes.hbs"}}
+
+  <section class="cops-block cops-npc-attacks">
+    <header class="cops-item-group-header">
+      <h2>{{localize "COPS.Npc.Attacks"}}</h2>
+      {{#if editable}}<button type="button" class="cops-icon-button" data-action="addRow" data-field="attacks" data-tooltip="COPS.Sheet.AddRow"><i class="fa-solid fa-plus"></i></button>{{/if}}
+    </header>
+    <table class="cops-table">
+      <thead><tr>
+        <th>{{localize "COPS.Npc.AttackName"}}</th><th>{{localize "COPS.Npc.AttackSkill"}}</th>
+        <th data-tooltip="COPS.Npc.ThresholdHint">{{localize "COPS.Npc.Threshold"}}</th><th>{{localize "COPS.Npc.Dice"}}</th>
+        <th>PR</th><th>PU</th><th>FA</th><th>{{localize "COPS.Weapon.Range"}}</th><th>{{localize "COPS.Weapon.Ammo"}}</th><th>{{localize "COPS.Npc.Notes"}}</th><th></th>
+      </tr></thead>
+      <tbody>
+        {{#each source.attacks as |row i|}}
+        <tr>
+          <td><input type="text" name="system.attacks.{{i}}.name" value="{{row.name}}" {{disabled (not @root.editable)}}></td>
+          <td><input type="text" name="system.attacks.{{i}}.skill" value="{{row.skill}}" {{disabled (not @root.editable)}}></td>
+          <td><input type="number" name="system.attacks.{{i}}.threshold" value="{{row.threshold}}" min="2" max="10" {{disabled (not @root.editable)}}></td>
+          <td><input type="number" name="system.attacks.{{i}}.dice" value="{{row.dice}}" min="0" {{disabled (not @root.editable)}}></td>
+          <td><input type="number" name="system.attacks.{{i}}.accuracy" value="{{row.accuracy}}" {{disabled (not @root.editable)}}></td>
+          <td><input type="number" name="system.attacks.{{i}}.power" value="{{row.power}}" {{disabled (not @root.editable)}}></td>
+          <td><input type="number" name="system.attacks.{{i}}.stoppingPower" value="{{row.stoppingPower}}" {{disabled (not @root.editable)}}></td>
+          <td><input type="text" name="system.attacks.{{i}}.range" value="{{row.range}}" {{disabled (not @root.editable)}}></td>
+          <td><input type="text" name="system.attacks.{{i}}.ammo" value="{{row.ammo}}" {{disabled (not @root.editable)}}></td>
+          <td><input type="text" name="system.attacks.{{i}}.notes" value="{{row.notes}}" {{disabled (not @root.editable)}}></td>
+          <td>{{#if @root.editable}}<button type="button" class="cops-icon-button" data-action="removeRow" data-field="attacks" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button>{{/if}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </section>
+
+  <div class="cops-grid cops-grid-2">
+    <section class="cops-block cops-npc-armor">
+      <header class="cops-item-group-header">
+        <h2>{{localize "COPS.Npc.Armor"}}</h2>
+        {{#if editable}}<button type="button" class="cops-icon-button" data-action="addRow" data-field="armor"><i class="fa-solid fa-plus"></i></button>{{/if}}
+      </header>
+      <table class="cops-table">
+        <thead><tr><th>{{localize "COPS.Npc.Location"}}</th><th>{{localize "COPS.Armor.Dice"}}</th><th>{{localize "COPS.Armor.Flat"}}</th><th></th></tr></thead>
+        <tbody>
+        {{#each source.armor as |row i|}}
+          <tr>
+            <td><select name="system.armor.{{i}}.location" {{disabled (not @root.editable)}}>{{selectOptions @root.armorLocations selected=row.location localize=true}}</select></td>
+            <td><input type="number" name="system.armor.{{i}}.dice" value="{{row.dice}}" min="0" {{disabled (not @root.editable)}}></td>
+            <td><input type="number" name="system.armor.{{i}}.flat" value="{{row.flat}}" min="0" {{disabled (not @root.editable)}}></td>
+            <td>{{#if @root.editable}}<button type="button" class="cops-icon-button" data-action="removeRow" data-field="armor" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button>{{/if}}</td>
+          </tr>
+        {{/each}}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="cops-block cops-npc-reactions">
+      <h2>{{localize "COPS.Npc.Reactions"}}</h2>
+      <table class="cops-table">
+        <thead><tr><th>{{localize "COPS.Npc.Approach"}}</th><th>{{localize "COPS.Npc.Modifier"}}</th><th>{{localize "COPS.Npc.Immune"}}</th></tr></thead>
+        <tbody>
+        {{#each config.approaches as |label key|}}
+          <tr>
+            <td>{{localize label}}</td>
+            <td><input type="number" name="system.reactions.{{key}}.value" value="{{lookup (lookup @root.source.reactions key) "value"}}" min="-2" max="2" {{disabled (not @root.editable)}}></td>
+            <td><input type="checkbox" name="system.reactions.{{key}}.immune" {{checked (lookup (lookup @root.source.reactions key) "immune")}} {{disabled (not @root.editable)}}></td>
+          </tr>
+        {{/each}}
+        </tbody>
+      </table>
+      <label>{{localize "COPS.Npc.ResistanceBonus"}} <input type="number" name="system.resistanceBonus" value="{{source.resistanceBonus}}" step="1" {{disabled (not editable)}}></label>
+    </section>
+  </div>
+
+  <section class="cops-block">
+    <div class="cops-grid cops-grid-2">
+      <label>{{localize "COPS.Npc.Affinities"}} <input type="text" name="system.affinities" value="{{source.affinities}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Npc.Aversions"}} <input type="text" name="system.aversions" value="{{source.aversions}}" {{disabled (not editable)}}></label>
+    </div>
+    <header class="cops-item-group-header">
+      <h3>{{localize "COPS.Contact.KnowledgeDomains"}}</h3>
+      {{#if editable}}<button type="button" class="cops-icon-button" data-action="addRow" data-field="knowledgeDomains"><i class="fa-solid fa-plus"></i></button>{{/if}}
+    </header>
+    {{#each source.knowledgeDomains as |row i|}}
+    <div class="cops-row">
+      <input type="text" name="system.knowledgeDomains.{{i}}.label" value="{{row.label}}" {{disabled (not @root.editable)}}>
+      <input class="cops-small" type="number" name="system.knowledgeDomains.{{i}}.value" value="{{row.value}}" min="-3" max="1" {{disabled (not @root.editable)}}>
+      {{#if @root.editable}}<button type="button" class="cops-icon-button" data-action="removeRow" data-field="knowledgeDomains" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button>{{/if}}
+    </div>
+    {{/each}}
+  </section>
+
+  <div class="cops-grid cops-grid-2">
+    {{#each itemTypes as |group|}}
+      {{> "systems/cops/templates/partials/item-list.hbs" group=group editable=@root.editable}}
+    {{/each}}
+  </div>
+
+  <section class="cops-block cops-notes">
+    <h2>{{localize "COPS.Sheet.Description"}}</h2>
+    <prose-mirror name="system.description" value="{{source.description}}" button="true" toggled="false">{{{enriched.description}}}</prose-mirror>
+  </section>
+</div>

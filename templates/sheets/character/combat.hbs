@@ -1,0 +1,19 @@
+<section class="tab cops-tab {{tab.cssClass}}" data-group="primary" data-tab="combat">
+  <section class="cops-block cops-combat-state">
+    <h2>{{localize "COPS.Sheet.Combat"}}</h2>
+    <div class="cops-grid cops-grid-3">
+      <label>{{localize "COPS.Combat.Stance"}}
+        <select name="system.combat.stance" {{disabled (not editable)}}>{{selectOptions config.stances selected=source.combat.stance localize=true}}</select>
+      </label>
+      <label>{{localize "COPS.Combat.Initiative"}}
+        <input type="number" name="system.combat.initiative" value="{{source.combat.initiative}}" min="-2" max="2" step="1" {{disabled (not editable)}}>
+      </label>
+      <label class="cops-checkbox"><input type="checkbox" name="system.combat.drawn" {{checked source.combat.drawn}} {{disabled (not editable)}}> {{localize "COPS.Combat.Drawn"}}</label>
+      <label>{{localize "COPS.HitPoints.Bonus"}}
+        <input type="number" name="system.hitPoints.bonus" value="{{source.hitPoints.bonus}}" step="1" {{disabled (not editable)}}>
+      </label>
+    </div>
+  </section>
+  {{> "systems/cops/templates/partials/item-list.hbs" group=groups.weapon editable=editable}}
+  {{> "systems/cops/templates/partials/item-list.hbs" group=groups.armor editable=editable}}
+</section>

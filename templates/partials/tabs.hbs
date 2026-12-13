@@ -1,0 +1,7 @@
+<nav class="sheet-tabs tabs cops-tabs" data-group="primary" aria-roledescription="{{localize "COPS.Sheet.Tabs"}}">
+  {{#each tabList as |t|}}
+  <a class="item {{t.cssClass}}" data-action="tab" data-group="primary" data-tab="{{t.id}}">
+    {{#if t.icon}}<i class="{{t.icon}}"></i>{{/if}} <span>{{localize t.label}}</span>
+  </a>
+  {{/each}}
+</nav>

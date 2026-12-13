@@ -1,0 +1,8 @@
+/* C.O.P.S. — listes et fiches d'items. */
+.cops .cops-item-group-header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.cops .cops-item-list { list-style: none; margin: 0; padding: 0; }
+.cops .cops-item-row { display: flex; align-items: center; gap: 0.4rem; padding: 0.15rem 0; border-bottom: 1px dotted var(--cops-border); }
+.cops .cops-item-row .cops-item-img { flex: 0 0 24px; border: none; }
+.cops .cops-item-row .cops-item-name { flex: 1; cursor: pointer; }
+.cops .cops-empty { color: var(--cops-muted); font-style: italic; list-style: none; }
+.cops-item-sheet textarea { font-family: monospace; font-size: 0.85em; }

@@ -1,0 +1,152 @@
+{
+  "collateralDamage": {
+    "roll": "1d10 + modificateur d'attitude du tireur ; tir sûr −2",
+    "rows": [
+      {
+        "max": 3,
+        "key": "wall",
+        "label": "Pan dans le mur"
+      },
+      {
+        "min": 4,
+        "max": 6,
+        "key": "car",
+        "label": "Pan dans la voiture"
+      },
+      {
+        "min": 7,
+        "max": 8,
+        "key": "dog",
+        "label": "Pan dans le chien"
+      },
+      {
+        "min": 9,
+        "key": "baby",
+        "label": "Pan dans le bébé"
+      }
+    ]
+  },
+  "falls": {
+    "rows": [
+      {
+        "from": 0,
+        "to": 1.9,
+        "feet": null,
+        "tumble": {
+          "damage": "1d6-1",
+          "fa": 1
+        }
+      },
+      {
+        "from": 2,
+        "to": 2.9,
+        "feet": {
+          "damage": "1d6-4",
+          "fa": 2
+        },
+        "tumble": {
+          "damage": "1d6",
+          "fa": 3
+        }
+      },
+      {
+        "from": 3,
+        "to": 3.9,
+        "feet": {
+          "damage": "1d6-2",
+          "fa": 3
+        },
+        "tumble": {
+          "damage": "2d6",
+          "fa": 4
+        }
+      },
+      {
+        "from": 4,
+        "to": 4.9,
+        "feet": {
+          "damage": "3d6",
+          "fa": 5
+        },
+        "tumble": {
+          "damage": "3d6",
+          "fa": 5
+        }
+      }
+    ],
+    "perExtraMeter": {
+      "damage": "+1d6",
+      "fa": 1
+    },
+    "note": "sans armure ; à partir de 4 m la réception ne compte plus"
+  },
+  "vehicleStructure": {
+    "bicycle": [
+      1,
+      1
+    ],
+    "motorcycle": [
+      2,
+      4
+    ],
+    "car": [
+      4,
+      10
+    ],
+    "van": [
+      6,
+      15
+    ],
+    "truck": [
+      10,
+      20
+    ]
+  },
+  "localisation": [
+    {
+      "d10": [
+        1,
+        2
+      ],
+      "key": "legs"
+    },
+    {
+      "d10": [
+        3,
+        4
+      ],
+      "key": "abdomen",
+      "bonus": 1
+    },
+    {
+      "d10": [
+        5,
+        7
+      ],
+      "key": "torso",
+      "bonus": 2
+    },
+    {
+      "d10": [
+        8,
+        9
+      ],
+      "key": "arms"
+    },
+    {
+      "d10": [
+        10,
+        10
+      ],
+      "key": "head",
+      "bonus": 3
+    }
+  ],
+  "informantUpkeep": {
+    "1": 20,
+    "2": 50,
+    "3": 100,
+    "4": 200,
+    "unit": "$ par mois"
+  }
+}

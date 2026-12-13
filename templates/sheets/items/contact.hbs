@@ -1,0 +1,16 @@
+<div class="cops-grid cops-grid-3">
+  <label>{{localize "COPS.Contact.Kind"}} <select name="system.kind" {{disabled (not editable)}}>{{selectOptions config.contactKinds selected=source.kind localize=true}}</select></label>
+  <label>{{localize "COPS.Contact.Level"}} <input type="number" name="system.level" value="{{source.level}}" min="1" max="4" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Contact.Sector"}} <input type="text" name="system.sector" value="{{source.sector}}" {{disabled (not editable)}}></label>
+  <label>{{localize "COPS.Contact.MonthlyCost"}} <input type="number" name="system.monthlyCost" value="{{source.monthlyCost}}" min="0" {{disabled (not editable)}}></label>
+  <label class="cops-checkbox"><input type="checkbox" name="system.pressured" {{checked source.pressured}} {{disabled (not editable)}}> {{localize "COPS.Contact.Pressured"}}</label>
+  <label>{{localize "COPS.Contact.LinkedActor"}} <input type="text" name="system.actorUuid" value="{{source.actorUuid}}" placeholder="Actor.…" {{disabled (not editable)}}></label>
+</div>
+<h3>{{localize "COPS.Contact.KnowledgeDomains"}}</h3>
+{{#each source.knowledgeDomains as |row i|}}
+<div class="cops-row">
+  <input type="text" name="system.knowledgeDomains.{{i}}.label" value="{{row.label}}" {{disabled (not @root.editable)}}>
+  <input class="cops-small" type="number" name="system.knowledgeDomains.{{i}}.value" value="{{row.value}}" min="-3" max="1" {{disabled (not @root.editable)}}>
+</div>
+{{/each}}
+<p class="cops-muted">{{localize "COPS.Contact.DomainsLater"}}</p>

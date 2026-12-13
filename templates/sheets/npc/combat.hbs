@@ -1,0 +1,55 @@
+<section class="tab cops-tab {{tab.cssClass}}" data-group="primary" data-tab="combat">
+  <section class="cops-block cops-npc-attacks">
+    <header class="cops-item-group-header">
+      <h2>{{localize "COPS.Npc.Attacks"}}</h2>
+      {{#if editable}}<button type="button" class="cops-icon-button" data-action="addRow" data-field="attacks" data-tooltip="COPS.Sheet.AddRow"><i class="fa-solid fa-plus"></i></button>{{/if}}
+    </header>
+    <div class="cops-attack-list">
+      {{#each source.attacks as |row i|}}
+      <div class="cops-attack-row">
+        <div class="cops-attack-line">
+          <label class="cops-attack-name">{{localize "COPS.Npc.AttackName"}} <input type="text" name="system.attacks.{{i}}.name" value="{{row.name}}" {{disabled (not @root.editable)}}></label>
+          <label>{{localize "COPS.Npc.AttackSkill"}} <input type="text" name="system.attacks.{{i}}.skill" value="{{row.skill}}" {{disabled (not @root.editable)}}></label>
+          <label data-tooltip="COPS.Npc.ThresholdHint">{{localize "COPS.Npc.Threshold"}} <input type="number" name="system.attacks.{{i}}.threshold" value="{{row.threshold}}" min="2" max="10" {{disabled (not @root.editable)}}></label>
+          <label>{{localize "COPS.Npc.Dice"}} <input type="number" name="system.attacks.{{i}}.dice" value="{{row.dice}}" min="0" {{disabled (not @root.editable)}}></label>
+          <button type="button" class="cops-icon-button cops-roll" data-action="rollAttack" data-index="{{i}}" data-tooltip="COPS.Roll.RollAttack"><i class="fa-solid fa-dice-d10"></i></button>
+          {{#if @root.editable}}<button type="button" class="cops-icon-button cops-delete" data-action="removeRow" data-field="attacks" data-index="{{i}}" data-tooltip="COPS.Sheet.DeleteRow"><i class="fa-solid fa-trash"></i></button>{{/if}}
+        </div>
+        <div class="cops-attack-line">
+          <label data-tooltip="COPS.Weapon.AccuracyHint">PR <input type="number" name="system.attacks.{{i}}.accuracy" value="{{row.accuracy}}" {{disabled (not @root.editable)}}></label>
+          <label data-tooltip="COPS.Weapon.PowerHint">PU <input type="number" name="system.attacks.{{i}}.power" value="{{row.power}}" {{disabled (not @root.editable)}}></label>
+          <label data-tooltip="COPS.Weapon.StoppingPowerHint">FA <input type="number" name="system.attacks.{{i}}.stoppingPower" value="{{row.stoppingPower}}" {{disabled (not @root.editable)}}></label>
+          <label>{{localize "COPS.Weapon.Range"}} <input type="text" name="system.attacks.{{i}}.range" value="{{row.range}}" {{disabled (not @root.editable)}}></label>
+          <label>{{localize "COPS.Weapon.Ammo"}} <input type="text" name="system.attacks.{{i}}.ammo" value="{{row.ammo}}" {{disabled (not @root.editable)}}></label>
+          <label class="cops-attack-notes">{{localize "COPS.Npc.Notes"}} <input type="text" name="system.attacks.{{i}}.notes" value="{{row.notes}}" {{disabled (not @root.editable)}}></label>
+        </div>
+      </div>
+      {{else}}
+      <p class="cops-empty">{{localize "COPS.Sheet.Empty"}}</p>
+      {{/each}}
+    </div>
+  </section>
+
+    <section class="cops-block cops-npc-armor">
+      <header class="cops-item-group-header">
+        <h2>{{localize "COPS.Npc.Armor"}}</h2>
+        {{#if editable}}<button type="button" class="cops-icon-button" data-action="addRow" data-field="armor"><i class="fa-solid fa-plus"></i></button>{{/if}}
+      </header>
+      <table class="cops-table">
+        <thead><tr><th>{{localize "COPS.Npc.Location"}}</th><th>{{localize "COPS.Armor.Dice"}}</th><th>{{localize "COPS.Armor.Flat"}}</th><th></th></tr></thead>
+        <tbody>
+        {{#each source.armor as |row i|}}
+          <tr>
+            <td><select name="system.armor.{{i}}.location" {{disabled (not @root.editable)}}>{{selectOptions @root.armorLocations selected=row.location localize=true}}</select></td>
+            <td><input type="number" name="system.armor.{{i}}.dice" value="{{row.dice}}" min="0" {{disabled (not @root.editable)}}></td>
+            <td><input type="number" name="system.armor.{{i}}.flat" value="{{row.flat}}" min="0" {{disabled (not @root.editable)}}></td>
+            <td>{{#if @root.editable}}<button type="button" class="cops-icon-button" data-action="removeRow" data-field="armor" data-index="{{i}}" data-tooltip="COPS.Sheet.DeleteRow"><i class="fa-solid fa-trash"></i></button>{{/if}}</td>
+          </tr>
+        {{/each}}
+        </tbody>
+      </table>
+    </section>
+
+  {{> "systems/cops/templates/partials/item-list.hbs" group=groups.weapon editable=editable}}
+  {{> "systems/cops/templates/partials/item-list.hbs" group=groups.armor editable=editable}}
+</section>

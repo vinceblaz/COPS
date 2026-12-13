@@ -1,0 +1,12 @@
+<section class="tab cops-tab {{tab.cssClass}}" data-group="primary" data-tab="equipment">
+  <section class="cops-block cops-money">
+    <h2>{{localize "COPS.Sheet.Money"}}</h2>
+    <div class="cops-grid cops-grid-3">
+      <label>{{localize "COPS.Money.Salary"}} <input type="number" name="system.money.salary" value="{{source.money.salary}}" min="0" step="1" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Money.ExtraIncome"}} <input type="number" name="system.money.extraIncome" value="{{source.money.extraIncome}}" step="1" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Money.Savings"}} <input type="number" name="system.money.savings" value="{{source.money.savings}}" step="1" {{disabled (not editable)}}></label>
+    </div>
+  </section>
+  {{> "systems/cops/templates/partials/item-list.hbs" group=groups.gear editable=editable}}
+  {{> "systems/cops/templates/partials/item-list.hbs" group=groups.drug editable=editable}}
+</section>

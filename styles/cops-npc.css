@@ -1,0 +1,15 @@
+/* C.O.P.S. — fiche de PNJ. */
+.cops-npc .cops-attribute { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cops-npc .cops-attribute > input { width: 3em; text-align: center; }
+.cops-npc .cops-pair input { width: 3.5em; }
+
+/* Attaques du PNJ : une carte de deux lignes par attaque, sans débordement horizontal. */
+.cops-npc .cops-attack-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.cops-npc .cops-attack-row { border: 1px solid var(--cops-border); border-radius: 4px; padding: 0.3rem 0.4rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.cops-npc .cops-attack-line { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.4rem; }
+.cops-npc .cops-attack-line > label { flex: 0 1 4.5rem; min-width: 3.5rem; }
+.cops-npc .cops-attack-line > label.cops-attack-name,
+.cops-npc .cops-attack-line > label.cops-attack-notes { flex: 1 1 9rem; }
+.cops-npc .cops-attack-line > label input { width: 100%; }
+.cops-npc .cops-attack-line > .cops-delete { margin-left: auto; }
+.cops .cops-table { table-layout: fixed; }

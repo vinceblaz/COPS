@@ -1,0 +1,36 @@
+<section class="tab cops-tab {{tab.cssClass}}" data-group="primary" data-tab="interrogation">
+    <section class="cops-block cops-npc-reactions">
+      <h2>{{localize "COPS.Npc.Reactions"}}</h2>
+      <table class="cops-table">
+        <thead><tr><th>{{localize "COPS.Npc.Approach"}}</th><th>{{localize "COPS.Npc.Modifier"}}</th><th>{{localize "COPS.Npc.Immune"}}</th></tr></thead>
+        <tbody>
+        {{#each config.approaches as |label key|}}
+          <tr>
+            <td>{{localize label}}</td>
+            <td><input type="number" name="system.reactions.{{key}}.value" value="{{lookup (lookup @root.source.reactions key) "value"}}" min="-2" max="2" {{disabled (not @root.editable)}}></td>
+            <td><input type="checkbox" name="system.reactions.{{key}}.immune" {{checked (lookup (lookup @root.source.reactions key) "immune")}} {{disabled (not @root.editable)}}></td>
+          </tr>
+        {{/each}}
+        </tbody>
+      </table>
+      <label>{{localize "COPS.Npc.ResistanceBonus"}} <input type="number" name="system.resistanceBonus" value="{{source.resistanceBonus}}" step="1" {{disabled (not editable)}}></label>
+    </section>
+  <section class="cops-block">
+    <div class="cops-grid cops-grid-2">
+      <label>{{localize "COPS.Npc.Affinities"}} <input type="text" name="system.affinities" value="{{source.affinities}}" {{disabled (not editable)}}></label>
+      <label>{{localize "COPS.Npc.Aversions"}} <input type="text" name="system.aversions" value="{{source.aversions}}" {{disabled (not editable)}}></label>
+    </div>
+    <header class="cops-item-group-header">
+      <h3>{{localize "COPS.Contact.KnowledgeDomains"}}</h3>
+      {{#if editable}}<button type="button" class="cops-icon-button" data-action="addRow" data-field="knowledgeDomains"><i class="fa-solid fa-plus"></i></button>{{/if}}
+    </header>
+    {{#each source.knowledgeDomains as |row i|}}
+    <div class="cops-row">
+      <input type="text" name="system.knowledgeDomains.{{i}}.label" value="{{row.label}}" {{disabled (not @root.editable)}}>
+      <input class="cops-small" type="number" name="system.knowledgeDomains.{{i}}.value" value="{{row.value}}" min="-3" max="1" {{disabled (not @root.editable)}}>
+      {{#if @root.editable}}<button type="button" class="cops-icon-button" data-action="removeRow" data-field="knowledgeDomains" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button>{{/if}}
+    </div>
+    {{/each}}
+  </section>
+
+</section>
