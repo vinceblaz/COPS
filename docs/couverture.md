@@ -6,7 +6,7 @@ Classement : **auto** (automatisée), **partielle**, **narrative** (par décisio
 | Règle du livre | Page LdB | Classement prévu | Phase | État |
 |---|---|---|---|---|
 | Caractéristiques 1 à 5, 7 clés | 121 | auto | 1 | validé en Foundry réel |
-| PV cops 20 + Carrure × 3 ; PNJ 10 + Carrure × 3 | 121 | auto | 1 | validé en Foundry réel |
+| PV cops 20 + Carrure × 3 ; PNJ 10 + Carrure × 3 | 121 | auto | 1 | validé en Foundry réel | 
 | Langues = max(Éducation, Charme), dont l'anglais | 121 | partielle (avertissement) | 1 | validé en Foundry réel |
 | Compétences 2+ à 9+, 27 compétences, spécialisations obligatoires | 122-127 | auto | 1 | validé en Foundry réel (catalogue) |
 | Compétences sans adrénaline | 122-127 | auto | 1-3 | donnée livrée, effet en phase 3 |
