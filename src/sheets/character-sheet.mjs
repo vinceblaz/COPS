@@ -2,10 +2,15 @@
  * Fiche brute d'un cops.
  */
 import { COPSBaseActorSheet } from "./base-actor-sheet.mjs";
+import { PointsService } from "../services/points-service.mjs";
 
 export class COPSCharacterSheet extends COPSBaseActorSheet {
   static DEFAULT_OPTIONS = {
-    classes: ["cops-character"]
+    classes: ["cops-character"],
+    actions: {
+      rest: COPSCharacterSheet.#onRest,
+      givePoint: COPSCharacterSheet.#onGivePoint
+    }
   };
 
   static COPS_TABS = {
@@ -35,7 +40,33 @@ export class COPSCharacterSheet extends COPSBaseActorSheet {
       .filter(a => a.type === "character" && a.id !== this.document.id)
       .map(a => ({ value: a.uuid, label: a.name }));
     context.warnings = (system.warnings ?? []).map(k => `COPS.Warning.${k}`);
+    const partner = system.partner ? fromUuidSync(system.partner) : null;
+    context.partner = partner ? {
+      uuid: partner.uuid, name: partner.name,
+      adrenaline: partner.system.adrenaline.value, seniority: partner.system.seniority.value,
+      reciprocal: partner.system.partner === this.document.uuid
+    } : null;
+    context.givenThisRound = PointsService.givenThisRound(this.document);
     return context;
+  }
+
+  /** Le partenaire est choisi hors formulaire : lien réciproque posé par le relais MJ. */
+  _onRender(context, options) {
+    super._onRender(context, options);
+    this.element.querySelector("[data-cops-change=partner]")?.addEventListener("change", event => {
+      PointsService.setPartner(this.document, event.currentTarget.value);
+    });
+  }
+
+  static #onRest() {
+    return PointsService.rest(this.document);
+  }
+
+  static async #onGivePoint(event, target) {
+    const uuid = this.element.querySelector(".cops-gift-target")?.value;
+    const receiver = uuid ? await fromUuid(uuid) : null;
+    if (!receiver) return ui.notifications.warn(game.i18n.localize("COPS.Points.NoPartner"));
+    return PointsService.give(this.document, receiver, target.dataset.kind);
   }
 
   /** Les langues sont saisies en une ligne séparée par des virgules. */
@@ -46,7 +77,6 @@ export class COPSCharacterSheet extends COPSBaseActorSheet {
       delete data.languagesText;
       foundry.utils.setProperty(data, "system.languages", text.split(",").map(s => s.trim()).filter(Boolean));
     }
-    if (foundry.utils.getProperty(data, "system.partner") === "") foundry.utils.setProperty(data, "system.partner", null);
     return data;
   }
 }

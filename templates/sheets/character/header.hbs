@@ -23,6 +23,7 @@
         <input type="number" name="system.seniority.value" value="{{source.seniority.value}}" min="0" step="1" {{disabled (not editable)}}>
         / <input type="number" name="system.seniority.max" value="{{source.seniority.max}}" min="0" step="1" {{disabled (not editable)}}>
       </div>
+      {{#if owner}}<button type="button" class="cops-icon-button" data-action="rest" data-tooltip="COPS.Points.Rest"><i class="fa-solid fa-bed"></i></button>{{/if}}
     </div>
     {{#if system.belowHalf}}<p class="cops-warning cops-compact"><i class="fa-solid fa-heart-crack"></i> {{localize "COPS.HitPoints.BelowHalf"}}</p>{{/if}}
     {{#if warnings.length}}

@@ -5,6 +5,7 @@
   <header class="cops-card-header">
     <span class="cops-notation">{{meta.notation}}</span>
   </header>
+  {{#if meta.adrenalineSpent}}<p class="cops-points-note"><i class="fa-solid fa-bolt"></i> {{localize "COPS.Roll.AdrenalineSpentNote"}} ({{meta.adrenalineSpent}})</p>{{/if}}
   {{#if meta.autoMods.length}}
   <p class="cops-muted">{{#each meta.autoMods as |m|}}{{localize m}}{{#unless @last}}, {{/unless}}{{/each}}</p>
   {{/if}}
@@ -26,6 +27,14 @@
   <p class="cops-verdict {{#if outcome.success}}cops-verdict-success{{else}}cops-verdict-failure{{/if}}">
     {{#if outcome.success}}{{localize "COPS.Roll.Success"}}{{else}}{{localize "COPS.Roll.Failure"}}{{/if}}
   </p>
+  {{#if outcome.rescued}}
+  <p class="cops-points-note"><i class="fa-solid fa-medal"></i> {{localize "COPS.Roll.RescuedNote"}} ({{outcome.senioritySpent}}) — {{localize "COPS.Roll.RolledSuccesses"}} {{outcome.rolledSuccesses}}</p>
+  {{/if}}
+  {{/if}}
+  {{#if canSpendSeniority}}
+  <footer class="cops-card-buttons">
+    <button type="button" data-cops-action="spendSeniority"><i class="fa-solid fa-medal"></i> {{localize "COPS.Roll.SpendSeniority"}} ({{seniorityCost}})</button>
+  </footer>
   {{/if}}
   {{#if meta.opposition}}
   <div class="cops-opposition">

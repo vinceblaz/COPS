@@ -38,7 +38,19 @@ export class RelayService {
       return null;
     }
     const local = game.user.isGM || (def.canRunLocally?.(payload, game.user) ?? false);
-    if (local) return RelayService.#run(action, payload, game.user.id);
+    if (local) {
+      try {
+        return await RelayService.#run(action, payload, game.user.id);
+      } catch (err) {
+        const reason = err instanceof RelayError ? err.reason : "Execution";
+        if (!(err instanceof RelayError)) console.error("COPS | relais (local)", err);
+        ui.notifications.error(game.i18n.format("COPS.Relay.Refused", {
+          action: game.i18n.localize(`COPS.Relay.Action.${action}`),
+          reason: game.i18n.localize(`COPS.Relay.Error.${reason}`)
+        }));
+        return null;
+      }
+    }
 
     const gm = game.users.activeGM;
     if (!gm) {
@@ -70,7 +82,7 @@ export class RelayService {
       }
     } else if (message.type === "error" && message.userId === game.user.id) {
       ui.notifications.error(game.i18n.format("COPS.Relay.Refused", {
-        action: message.action,
+        action: game.i18n.localize(`COPS.Relay.Action.${message.action}`),
         reason: game.i18n.localize(`COPS.Relay.Error.${message.reason}`)
       }));
     }

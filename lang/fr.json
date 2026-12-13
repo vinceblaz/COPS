@@ -159,7 +159,9 @@
       "TeamLeader": "Chef de groupe",
       "Languages": "Langues",
       "LanguagesHint": "Anglais, espagnol…",
-      "LanguagesMax": "maximum"
+      "LanguagesMax": "maximum",
+      "PartnerHint": "Le lien est réciproque : choisir un partenaire défait les anciens liens des deux cops.",
+      "TeamLeaderHint": "Fait de contexte posé par les joueurs : le cops solitaire peut donner des points sans en recevoir."
     },
     "Combat": {
       "Stance": "Attitude",
@@ -262,11 +264,45 @@
       "Adrenaline": "Points d'adrénaline",
       "Seniority": "Points d'ancienneté",
       "AdrenalineShort": "Adrénaline",
-      "SeniorityShort": "Ancienneté"
+      "SeniorityShort": "Ancienneté",
+      "Rest": "Nuit de repos : récupérer 1 point",
+      "RestTitle": "Nuit de repos",
+      "RestChoice": "Vous avez perdu des Points d'adrénaline et d'ancienneté : lequel récupérez-vous ?",
+      "RestNothing": "Aucun point à récupérer.",
+      "GiveTitle": "Donner un point",
+      "GiveAdrenaline": "1 Point d'adrénaline",
+      "GiveSeniority": "1 Point d'ancienneté",
+      "GiveAnyway": "Donner quand même ? (le MJ reste juge de la situation)",
+      "Receiver": "Receveur",
+      "NoPartner": "Aucun partenaire choisi.",
+      "GivenThisRound": "Points donnés ce tour",
+      "PartnerRule": "Entre partenaires qui se voient ou se parlent : 1 point par tour au plus (LdB p. 145).",
+      "LeaderRule": "Chef de groupe : donne sans recevoir, 2 points par tour au plus, décidés en début de tour ; −1 dé à toutes ses actions du tour par point donné (LdB p. 145).",
+      "Error": {
+        "NoPoints": "Pas assez de points.",
+        "SameActor": "Impossible de se donner un point à soi-même.",
+        "UnknownKind": "Type de point inconnu."
+      },
+      "Warning": {
+        "NotPartners": "Vous n'êtes pas partenaires réciproques.",
+        "LeaderCannotReceive": "Le chef de groupe ne peut pas recevoir de points.",
+        "RoundLimit": "Limite de points donnés pour ce tour atteinte."
+      },
+      "Trace": {
+        "Rest": "{name} récupère 1 {kind} après une nuit de repos.",
+        "Seniority": "{name} dépense {n} Point(s) d'ancienneté : le jet est réussi de justesse (marge 0).",
+        "Give": "{giver} donne 1 {kind} à {receiver}. {extra}",
+        "LeaderPenalty": "Chef de groupe : −{n} dé(s) à ses actions de ce tour.",
+        "Partner": "{name} fait équipe avec {partner}.",
+        "NoPartner": "{name} n'a plus de partenaire."
+      }
     },
     "Progression": {
-      "Xp": "Points d'expérience",
-      "XpSpent": "Expérience dépensée"
+      "Xp": "Expérience actuelle",
+      "XpSpent": "Expérience dépensée",
+      "XpSpentHint": "Calculée : expérience totale − expérience actuelle ; non modifiable à la main.",
+      "XpTotal": "Expérience totale",
+      "Rule": "Expérience totale = actuelle + dépensée. Modifier l'actuelle recalcule la dépensée ; modifier la totale (gain d'expérience) recalcule l'actuelle."
     },
     "Relay": {
       "NoGM": "Aucun MJ connecté : l'action ne peut pas être relayée.",
@@ -278,7 +314,14 @@
         "NotOwner": "vous n'êtes pas propriétaire",
         "ImmutableField": "donnée protégée modifiée",
         "ForbiddenTransition": "transition interdite",
-        "Execution": "erreur d'exécution chez le MJ"
+        "Execution": "erreur d'exécution chez le MJ",
+        "NotEnough": "pas assez de points"
+      },
+      "Action": {
+        "ping": "test du relais",
+        "spendSeniority": "dépense d'ancienneté",
+        "givePoint": "don de point",
+        "setPartner": "choix du partenaire"
       }
     },
     "Setting": {
@@ -431,7 +474,8 @@
       "ModDifficulty": "Difficulté",
       "ModDifficultyHint": "Portée, attitude de la cible…",
       "Auto": {
-        "Wounded": "Moins de la moitié des PV (−1 dé)"
+        "Wounded": "Moins de la moitié des PV (−1 dé)",
+        "Leader": "Chef de groupe : {n} point(s) donné(s) ce tour (−{n} dé)"
       },
       "SpecialDice": "Dés spéciaux",
       "BlueDice": "Dés bleus",
@@ -469,7 +513,24 @@
       },
       "RollAttribute": "Jet de caractéristique (6+)",
       "RollSkill": "Lancer la compétence",
-      "RollAttack": "Lancer l'attaque"
+      "RollAttack": "Lancer l'attaque",
+      "NoActor": "Aucun acteur : sélectionnez un jeton, attribuez-vous un personnage ou choisissez un acteur.",
+      "ChooseActor": "Choisir l'acteur qui lance les dés",
+      "Actor": "Acteur",
+      "Adrenaline": {
+        "Spend": "Points dépensés (+1 dé chacun)",
+        "Available": "disponibles :",
+        "Hint": "Avant le jet, 1 point par jet (LdB p. 144) ; interdit pour certaines compétences.",
+        "SkillForbids": "Cette compétence n'autorise pas l'adrénaline.",
+        "NoPoints": "Aucun point disponible."
+      },
+      "AdrenalineSpentNote": "Adrénaline dépensée",
+      "RescuedNote": "Sauvé par l'ancienneté",
+      "RolledSuccesses": "réussites obtenues aux dés :",
+      "SpendSeniority": "Dépenser de l'ancienneté"
+    },
+    "Macro": {
+      "Roll": "C.O.P.S. — Jet"
     }
   }
 }

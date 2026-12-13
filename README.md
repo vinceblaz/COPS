@@ -8,7 +8,7 @@ Système Foundry Virtual Tabletop (v14, vérifié en 14.371) pour le jeu de rôl
 
 ## État
 
-Version 0.2.0 — phase 1 validée ; phase 2 (moteur de jet) livrée. Modèles de données, fiches en onglets, relais MJ, moteur de jet, initialisation
+Version 0.3.0 — phases 1 et 2 validées ; phase 3 (adrénaline, ancienneté, partenaires) livrée. Modèles de données, fiches en onglets, relais MJ, moteur de jet, initialisation
 du compendium des 27 compétences. Statut : **LIVRÉ, NON VALIDÉ** (voir `docs/recette-phase1.md`).
 La bible de développement (PDF) fait foi pour toutes les décisions.
 

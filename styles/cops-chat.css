@@ -18,3 +18,4 @@
 .cops-pool-roll .cops-opposition { border-top: 1px dotted #999; margin-top: 0.3rem; padding-top: 0.2rem; }
 .cops-pool-roll .cops-card-buttons button { width: 100%; }
 .cops-pool-roll .cops-warning { color: #b35c00; }
+.cops-points-trace, .cops-pool-roll .cops-points-note { font-size: 0.9em; color: #1f3a5f; }

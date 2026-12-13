@@ -1,10 +1,12 @@
 <section class="tab cops-tab {{tab.cssClass}}" data-group="primary" data-tab="progression">
   <section class="cops-block">
     <h2>{{localize "COPS.Sheet.Experience"}}</h2>
-    <div class="cops-grid cops-grid-2">
+    <div class="cops-grid cops-grid-3">
       <label>{{localize "COPS.Progression.Xp"}} <input type="number" name="system.progression.xp" value="{{source.progression.xp}}" min="0" step="1" {{disabled (not editable)}}></label>
-      <label>{{localize "COPS.Progression.XpSpent"}} <input type="number" name="system.progression.xpSpent" value="{{source.progression.xpSpent}}" min="0" step="1" {{disabled (not editable)}}></label>
+      <label data-tooltip="COPS.Progression.XpSpentHint">{{localize "COPS.Progression.XpSpent"}} <input type="number" value="{{source.progression.xpSpent}}" readonly disabled></label>
+      <label>{{localize "COPS.Progression.XpTotal"}} <input type="number" name="system.progression.xpTotal" value="{{source.progression.xpTotal}}" min="0" step="1" {{disabled (not editable)}}></label>
     </div>
+    <p class="cops-muted">{{localize "COPS.Progression.Rule"}}</p>
   </section>
   {{> "systems/cops/templates/partials/item-list.hbs" group=groups.training editable=editable}}
 </section>

@@ -2,14 +2,36 @@
   <section class="cops-block">
     <h2>{{localize "COPS.Sheet.Team"}}</h2>
     <div class="cops-grid cops-grid-2">
-      <label>{{localize "COPS.Character.Partner"}}
-        <select name="system.partner" {{disabled (not editable)}}>
+      <label data-tooltip="COPS.Character.PartnerHint">{{localize "COPS.Character.Partner"}}
+        <select data-cops-change="partner" {{disabled (not editable)}}>
           <option value="">—</option>
           {{selectOptions partners selected=source.partner valueAttr="value" labelAttr="label"}}
         </select>
       </label>
-      <label class="cops-checkbox"><input type="checkbox" name="system.teamLeader" {{checked source.teamLeader}} {{disabled (not editable)}}> {{localize "COPS.Character.TeamLeader"}}</label>
+      <label class="cops-checkbox" data-tooltip="COPS.Character.TeamLeaderHint"><input type="checkbox" name="system.teamLeader" {{checked source.teamLeader}} {{disabled (not editable)}}> {{localize "COPS.Character.TeamLeader"}}</label>
     </div>
+    {{#if partner}}
+    <p class="cops-muted">{{partner.name}} : {{localize "COPS.Points.AdrenalineShort"}} {{partner.adrenaline}} · {{localize "COPS.Points.SeniorityShort"}} {{partner.seniority}}{{#unless partner.reciprocal}} — <span class="cops-warning">{{localize "COPS.Points.Warning.NotPartners"}}</span>{{/unless}}</p>
+    {{/if}}
   </section>
+
+  {{#if owner}}
+  <section class="cops-block cops-gifts">
+    <h2>{{localize "COPS.Points.GiveTitle"}}</h2>
+    {{#if givenThisRound}}<p class="cops-muted">{{localize "COPS.Points.GivenThisRound"}} : {{givenThisRound}}</p>{{/if}}
+    <div class="cops-row">
+      <select class="cops-gift-target" aria-label="{{localize "COPS.Points.Receiver"}}">
+        {{#if source.teamLeader}}
+          {{selectOptions partners selected=source.partner valueAttr="value" labelAttr="label"}}
+        {{else}}
+          {{#if partner}}<option value="{{partner.uuid}}">{{partner.name}}</option>{{else}}<option value="">{{localize "COPS.Points.NoPartner"}}</option>{{/if}}
+        {{/if}}
+      </select>
+      <button type="button" data-action="givePoint" data-kind="adrenaline"><i class="fa-solid fa-bolt"></i> {{localize "COPS.Points.GiveAdrenaline"}}</button>
+      <button type="button" data-action="givePoint" data-kind="seniority"><i class="fa-solid fa-medal"></i> {{localize "COPS.Points.GiveSeniority"}}</button>
+    </div>
+    <p class="cops-muted">{{#if source.teamLeader}}{{localize "COPS.Points.LeaderRule"}}{{else}}{{localize "COPS.Points.PartnerRule"}}{{/if}}</p>
+  </section>
+  {{/if}}
   {{> "systems/cops/templates/partials/item-list.hbs" group=groups.contact editable=editable}}
 </section>

@@ -2,7 +2,7 @@
   "id": "cops",
   "title": "C.O.P.S. (non officiel)",
   "description": "Système Foundry VTT pour C.O.P.S. (Oriflam). Œuvre de fan non officielle, non approuvée par l'éditeur ni par les auteurs. Aucune illustration du livre n'est incluse ; le livre de base est nécessaire pour jouer.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "LICENSE",
   "socket": true,
   "compatibility": {

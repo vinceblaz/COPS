@@ -8,6 +8,15 @@ import { COPS } from "../config.mjs";
 
 export const INIT_MACRO_FLAG = "initMacro";
 
+/**
+ * Macros du système créées dans le monde (une seule fois, repérées par flags.cops.macro).
+ * La macro de jet est visible des joueurs (droit « Observateur ») pour qu'ils puissent l'exécuter.
+ */
+export const SYSTEM_MACROS = [
+  { key: "initialize", name: "COPS.Init.MacroName", img: "icons/svg/book.svg", command: "game.cops.initialize();", playerVisible: false },
+  { key: "roll", name: "COPS.Macro.Roll", img: "icons/svg/d10-grey.svg", command: "// Jet de réserve : jeton sélectionné ou personnage de l'utilisateur.\n// Options : { skillId, attribute, difficulty, mode: \"attribute\" }\ngame.cops.roll({ difficulty: 1 });", playerVisible: true }
+];
+
 export class COPSInitializer {
   static get systemVersion() {
     return game.system.version;
@@ -23,17 +32,24 @@ export class COPSInitializer {
     }
   }
 
-  /** Macro MJ « C.O.P.S. — Initialiser le système », créée une seule fois. */
+  /** Crée les macros du système absentes du monde (idempotent). */
   static async ensureMacro() {
-    const exists = game.macros.find(m => m.getFlag("cops", INIT_MACRO_FLAG));
-    if (exists) return exists;
-    return Macro.create({
-      name: game.i18n.localize("COPS.Init.MacroName"),
-      type: "script",
-      img: "icons/svg/book.svg",
-      command: "game.cops.initialize();",
-      flags: { cops: { [INIT_MACRO_FLAG]: true } }
-    });
+    const created = [];
+    for (const def of SYSTEM_MACROS) {
+      const exists = game.macros.find(m => m.getFlag("cops", "macro") === def.key
+        || (def.key === "initialize" && m.getFlag("cops", INIT_MACRO_FLAG)));
+      if (exists) continue;
+      const ownership = { default: def.playerVisible ? CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER : CONST.DOCUMENT_OWNERSHIP_LEVELS.NONE };
+      created.push(await Macro.create({
+        name: game.i18n.localize(def.name),
+        type: "script",
+        img: def.img,
+        command: def.command,
+        ownership,
+        flags: { cops: { macro: def.key, [INIT_MACRO_FLAG]: def.key === "initialize" } }
+      }));
+    }
+    return created;
   }
 
   /** Lance l'initialisation complète et envoie le rapport en message privé au MJ. */
@@ -43,6 +59,7 @@ export class COPSInitializer {
       return null;
     }
     const version = COPSInitializer.systemVersion;
+    await COPSInitializer.ensureMacro();
     const report = [];
     for (const [id, def] of Object.entries(COPS.catalogs)) {
       try {

@@ -5,6 +5,8 @@
  */
 import { preparePool, formatNotation } from "../domain/dice/pool.mjs";
 import { ATTRIBUTE_KEYS } from "../domain/keys.mjs";
+import { visibilityChoices, defaultVisibility } from "../dice/message-modes.mjs";
+import { adrenalineAllowance, leaderDicePenalty, givenInRound, roundKey } from "../domain/rules/points.mjs";
 
 export class COPSPoolRollDialog {
   /**
@@ -22,16 +24,17 @@ export class COPSPoolRollDialog {
         name: i.system.specialization ? `${i.name} [${i.system.specialization}]` : i.name,
         level: i.system.level,
         specializationFrom: i.system.specializationFrom,
-        defaultAttribute: i.system.defaultAttribute
+        defaultAttribute: i.system.defaultAttribute,
+        adrenalineAllowed: i.system.adrenalineAllowed
       }));
     const direct = options.mode === "direct";
     const selected = direct ? "direct" : (options.mode === "attribute" ? "attribute" : (options.skillId ?? "none"));
     const skill = skills.find(s => s.id === selected);
     const attribute = options.attribute ?? skill?.defaultAttribute ?? "coordination";
     const autoMods = COPSPoolRollDialog.#autoModifiers(actor);
-    const defaultRollMode = actor.type === "npc" && game.settings.get("cops", "npcRollVisibility") === "gm"
-      ? CONST.DICE_ROLL_MODES.PRIVATE
-      : COPSPoolRollDialog.#coreRollMode();
+    const defaultRollMode = defaultVisibility({
+      gmOnly: actor.type === "npc" && game.settings.get("cops", "npcRollVisibility") === "gm"
+    });
 
     const context = {
       actor,
@@ -48,8 +51,9 @@ export class COPSPoolRollDialog {
       selected,
       difficulty: options.difficulty ?? 1,
       autoMods,
+      adrenaline: { available: actor.system.adrenaline?.value ?? 0, perRoll: COPSPoolRollDialog.adrenalinePerRoll(actor) },
       opposition: options.opposition ?? null,
-      rollModes: COPSPoolRollDialog.#rollModes(),
+      rollModes: visibilityChoices(),
       rollMode: defaultRollMode
     };
     const content = await foundry.applications.handlebars.renderTemplate("systems/cops/templates/dialogs/pool-roll.hbs", context);
@@ -77,22 +81,36 @@ export class COPSPoolRollDialog {
     });
   }
 
-  /** Modes de visibilité proposés (CONFIG.Dice.rollModes, avec repli sur les constantes). */
-  static #rollModes() {
-    const modes = CONFIG.Dice.rollModes;
-    if (modes && Object.keys(modes).length) return Object.fromEntries(Object.entries(modes).map(([k, v]) => [k, v?.label ?? v]));
-    return Object.fromEntries(Object.values(CONST.DICE_ROLL_MODES).map(k => [k, k]));
+  /** Points d'adrénaline utilisables par jet : 1 (la capacité « Hyper réactif » le relèvera en phase 8). */
+  static adrenalinePerRoll(actor) {
+    return Math.max(1, Number(actor.getFlag("cops", "adrenalinePerRoll")) || 1);
   }
 
-  static #coreRollMode() {
-    try { return game.settings.get("core", "rollMode"); } catch { return CONST.DICE_ROLL_MODES.PUBLIC; }
-  }
-
-  /** Modificateurs automatiques connus à ce stade : blessure grave (moins de la moitié des PV, −1 dé). */
+  /**
+   * Modificateurs automatiques (décochables, P2) :
+   * - moins de la moitié des PV : −1 dé ;
+   * - chef de groupe : −1 dé par point donné pendant le tour de combat courant (LdB p. 145).
+   */
   static #autoModifiers(actor) {
     const mods = [];
     if (actor.system.belowHalf) mods.push({ id: "wounded", label: "COPS.Roll.Auto.Wounded", dice: -1, threshold: 0, difficulty: 0 });
+    if (actor.system.teamLeader) {
+      const given = givenInRound(actor.getFlag("cops", "gifts"), roundKey(game.combat)) ?? 0;
+      if (given > 0) mods.push({ id: "leader", label: game.i18n.format("COPS.Roll.Auto.Leader", { n: given }), dice: leaderDicePenalty(given), threshold: 0, difficulty: 0 });
+    }
     return mods;
+  }
+
+  /** Adrénaline autorisée pour le choix courant de la boîte. */
+  static #allowance(data, actor, skills) {
+    const skill = skills.find(s => s.id === data.skill);
+    const mode = ["attribute", "direct"].includes(data.skill) ? data.skill : "skill";
+    return adrenalineAllowance({
+      available: actor.system.adrenaline?.value ?? 0,
+      perRoll: COPSPoolRollDialog.adrenalinePerRoll(actor),
+      mode,
+      skillAllowed: skill ? skill.adrenalineAllowed : true
+    });
   }
 
   static #values(form) {
@@ -111,6 +129,8 @@ export class COPSPoolRollDialog {
     }
     const choice = data.skill;
     const skill = skills.find(s => s.id === choice) ?? null;
+    const allowance = COPSPoolRollDialog.#allowance(data, actor, skills);
+    const adrenalineSpent = allowance.allowed ? Math.min(allowance.max, Math.max(0, num(data.adrenaline))) : 0;
     let input;
     if (choice === "direct") {
       input = { mode: "direct", threshold: num(data.directThreshold), attribute: num(data.directDice) };
@@ -128,7 +148,8 @@ export class COPSPoolRollDialog {
       difficulty: Math.max(1, num(data.difficulty) || 1),
       mods,
       blueDice: Math.max(0, num(data.blueDice)),
-      blackDice: Math.max(0, num(data.blackDice))
+      blackDice: Math.max(0, num(data.blackDice)),
+      adrenalineSpent
     });
     const attributeLabel = choice === "direct"
       ? game.i18n.localize("COPS.Roll.DirectDice")
@@ -153,6 +174,16 @@ export class COPSPoolRollDialog {
     }
     const attr = form.querySelector("[name=attribute]");
     if (attr) attr.disabled = data.skill === "direct";
+    const adr = form.querySelector("[name=adrenaline]");
+    if (adr) {
+      const allowance = COPSPoolRollDialog.#allowance(data, actor, skills);
+      adr.disabled = !allowance.allowed;
+      adr.max = String(allowance.max);
+      if (!allowance.allowed) adr.value = "0";
+      else if (Number(adr.value) > allowance.max) adr.value = String(allowance.max);
+      const why = form.querySelector(".cops-adrenaline-reason");
+      if (why) why.textContent = allowance.reason ? game.i18n.localize(`COPS.Roll.Adrenaline.${allowance.reason}`) : "";
+    }
     const built = COPSPoolRollDialog.#buildInput(COPSPoolRollDialog.#values(form), actor, skills, autoMods, options);
     const prepared = preparePool(built.input);
     const out = form.querySelector(".cops-roll-preview");
@@ -181,6 +212,7 @@ export class COPSPoolRollDialog {
         attribute: data.skill === "direct" ? null : data.attribute,
         skillId: built.skill?.id ?? null,
         autoMods: built.applied.map(m => m.label),
+        adrenalineSpent: built.input.adrenalineSpent,
         reason: prepared.threshold.reason
       }
     };

@@ -1,6 +1,6 @@
-# Plan de recette — phase 2 (moteur de jet) — version 0.2.0
+# Plan de recette — phase 2 (moteur de jet) — version 0.2.2
 
-Statut : **LIVRÉ, NON VALIDÉ**. À dérouler en Foundry v14.371 réel avec un compte MJ et un compte
+Statut : **VALIDÉ EN FOUNDRY RÉEL** (29/29, 13/12/2026, système 0.2.2). À dérouler en Foundry v14.371 réel avec un compte MJ et un compte
 joueur. Préparer un cops (Coordination 3, Réflexes 3) avec les compétences Conduite (niveau 4,
 spécialisation Voiture), Arme d'épaule (niveau 3, spécialisation Fusil à pompe), Pilotage
 (niveau 6, spécialisation Hélicoptère) et Arme de poing (niveau 6), glissées depuis le compendium.
@@ -47,8 +47,17 @@ spécialisation Voiture), Arme d'épaule (niveau 3, spécialisation Fusil à pom
 |---|--------|------------------|
 | 22 | PNJ : attaque « Couteau » seuil 6, dés 3 ; cliquer l'icône dé de l'attaque | Boîte « Seuil et dés donnés » préremplie ; 3 dés à 6+ |
 | 23 | Réglage « Visibilité des jets de PNJ » sur « Réservés au MJ », relancer | La boîte propose d'office le jet privé MJ |
-| 24 | Macro : `game.cops.roll({ difficulty: 2 })` avec un jeton sélectionné | Boîte de jet de l'acteur du jeton, difficulté 2 |
+| 24 | Exécuter « C.O.P.S. — Jet » : a) avec un jeton sélectionné ; b) sans jeton (MJ) ; c) joueur avec un seul personnage | a) boîte de l'acteur du jeton ; b) choix de l'acteur puis boîte ; c) boîte de son personnage |
 | 25 | Dice So Nice actif (facultatif) | Dés bleus et noirs colorés ; réglage « Couleurs des dés » désactivé : couleurs par défaut |
+
+## E. Correctifs 0.2.1
+
+| # | Action | Résultat attendu |
+|---|--------|------------------|
+| 26 | Lancer un jet de caractéristique puis de compétence, console ouverte (F12) | Plus d'avertissement « rollMode … deprecated » |
+| 27 | Vérifier 5 jets : compter à la main les dés ≥ seuil (bleus d'origine ×2) et comparer à la difficulté | Réussites, marge et verdict conformes |
+| 28 | Expérience 50 / 0 / 50 (saisir la totale 50), puis saisir l'actuelle 30 | Dépensée 20, totale 50 ; la dépensée n'est pas modifiable |
+| 29 | Puis saisir la totale 60 | Actuelle 40, dépensée 20 |
 
 Critère de sortie de la phase 2 (bible, chap. 19) : exemples du chap. 7.6 rejoués à l'identique
 (points 2 à 5 ci-dessus, et tests unitaires).

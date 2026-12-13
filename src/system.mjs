@@ -19,6 +19,7 @@ import { COPSInitializer } from "./init/initializer.mjs";
 import { COPSPoolRoll } from "./dice/pool-roll.mjs";
 import { RollService } from "./services/roll-service.mjs";
 import { registerChatListeners } from "./chat/chat-listeners.mjs";
+import { PointsService } from "./services/points-service.mjs";
 
 const TEMPLATES = [
   "systems/cops/templates/partials/item-list.hbs",
@@ -74,9 +75,14 @@ Hooks.once("init", () => {
     initialize: () => COPSInitializer.run(),
     /**
      * Jet de réserve depuis une macro : game.cops.roll({ actor, skillId, attribute, difficulty, mode }).
-     * Sans acteur, utilise le jeton contrôlé ou le personnage de l'utilisateur.
+     * Sans acteur : jeton contrôlé, personnage de l'utilisateur, ou choix parmi ses acteurs.
      */
-    roll: (options = {}) => RollService.rollPool({ ...options, actor: options.actor ?? RollService.responderActor() }),
+    roll: async (options = {}) => {
+      const actor = options.actor ?? await RollService.pickActor();
+      if (!actor) return null;
+      return RollService.rollPool({ ...options, actor });
+    },
+    points: PointsService,
     /** Recette du relais : un joueur demande au MJ un message de contrôle. */
     ping: () => RelayService.dispatch("ping", {})
   };
@@ -84,6 +90,7 @@ Hooks.once("init", () => {
 
 Hooks.once("setup", () => {
   registerCoreRelayActions();
+  PointsService.registerRelayActions();
 });
 
 Hooks.once("ready", async () => {

@@ -1,4 +1,4 @@
-# Matrice de couverture des règles — état au 12/12/2026 (v0.2.0)
+# Matrice de couverture des règles — état au 13/12/2026 (v0.3.0)
 
 Classement : **auto** (automatisée), **partielle**, **narrative** (par décision, règle d'or).
 « Phase » indique la phase prévue ; « État » : à faire, validé en Foundry réel, validé en Foundry réel.
@@ -6,15 +6,15 @@ Classement : **auto** (automatisée), **partielle**, **narrative** (par décisio
 | Règle du livre | Page LdB | Classement prévu | Phase | État |
 |---|---|---|---|---|
 | Caractéristiques 1 à 5, 7 clés | 121 | auto | 1 | validé en Foundry réel |
-| PV cops 20 + Carrure × 3 ; PNJ 10 + Carrure × 3 | 121 | auto | 1 | validé en Foundry réel | 
+| PV cops 20 + Carrure × 3 ; PNJ 10 + Carrure × 3 | 121 | auto | 1 | validé en Foundry réel |
 | Langues = max(Éducation, Charme), dont l'anglais | 121 | partielle (avertissement) | 1 | validé en Foundry réel |
 | Compétences 2+ à 9+, 27 compétences, spécialisations obligatoires | 122-127 | auto | 1 | validé en Foundry réel (catalogue) |
-| Compétences sans adrénaline | 122-127 | auto | 1-3 | donnée livrée, effet en phase 3 |
+| Compétences sans adrénaline | 122-127 | auto | 1-3 | livré non validé |
 | Plafond adrénaline + ancienneté ≤ 5 | 120-121 | partielle (avertissement) | 1 | validé en Foundry réel |
-| Jet de réserve, seuil, difficulté, marge, explosion du 10 | 127-128 | auto | 2 | livré non validé |
-| Sans compétence, hors spécialisation | 128 | auto | 2 | livré non validé |
-| Opposition | 128 | auto | 2 | livré non validé |
-| Adrénaline, ancienneté, partenaires, chef de groupe | 128-129 | auto | 3 | à faire |
+| Jet de réserve, seuil, difficulté, marge, explosion du 10 | 127-128 | auto | 2 | validé en Foundry réel |
+| Sans compétence, hors spécialisation | 128 | auto | 2 | validé en Foundry réel |
+| Opposition | 128 | auto | 2 | validé en Foundry réel |
+| Adrénaline, ancienneté, partenaires, chef de groupe, nuit de repos | 144-145 | auto (vue du partenaire : narrative) | 3 | livré non validé |
 | Attitude, initiative, combat simplifié | 129-131 | auto | 4 | à faire |
 | Surprise | 131 | narrative + effet chiffré | 4 | à faire |
 | Tir, portée, localisation, Force d'arrêt, encaissement | 131-134 | auto | 4 | à faire |
@@ -34,4 +34,4 @@ Classement : **auto** (automatisée), **partielle**, **narrative** (par décisio
 | Équipement, armes, armures, drogues | 161-175 | auto (catalogues) | 5 | armes à feu modernes livrées en catalogue |
 
 Taux de classement : 27 règles listées, toutes classées. Avancement de la feuille de route : phase 1
-validée en Foundry réel ; phase 2 livrée, non validée.
+validée en Foundry réel ; phase 2 validée en Foundry réel ; phase 3 livrée, non validée.

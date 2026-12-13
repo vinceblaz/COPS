@@ -52,6 +52,15 @@
     {{/each}}
   </fieldset>
 
+  <fieldset class="cops-roll-adrenaline">
+    <legend>{{localize "COPS.Points.Adrenaline"}}</legend>
+    <label class="cops-inline" data-tooltip="COPS.Roll.Adrenaline.Hint">
+      {{localize "COPS.Roll.Adrenaline.Spend"}} <input type="number" name="adrenaline" value="0" min="0" max="{{adrenaline.perRoll}}">
+      <span class="cops-muted">({{localize "COPS.Roll.Adrenaline.Available"}} {{adrenaline.available}})</span>
+    </label>
+    <span class="cops-muted cops-adrenaline-reason"></span>
+  </fieldset>
+
   <fieldset>
     <legend>{{localize "COPS.Roll.SpecialDice"}}</legend>
     <div class="cops-grid cops-grid-2">

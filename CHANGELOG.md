@@ -1,5 +1,46 @@
 # Journal des modifications
 
+## 0.3.0 — 13/12/2026 — Phase 3 : adrénaline, ancienneté, partenaires (LIVRÉ, NON VALIDÉ)
+
+- Logique pure `src/domain/rules/points.mjs` : adrénaline autorisée (1 par jet, compétences
+  autorisées), coût d'ancienneté (1 point par réussite manquante, D-020), jet sauvé à marge 0,
+  nuit de repos, contrôle des dons, malus du chef de groupe, décompte par tour de combat,
+  liens de partenaires réciproques (10 nouveaux tests, 54 au total).
+- Boîte de jet : points d'adrénaline à dépenser (+1 dé), désactivés si la compétence l'interdit ;
+  débit avant le jet ; mention sur la carte. Malus automatique du chef de groupe (−1 dé par point
+  donné ce tour), décochable.
+- Carte de chat : bouton « Dépenser de l'ancienneté (N) » après un échec d'un cops ; le jet devient
+  une réussite à marge 0, la carte garde les réussites obtenues aux dés ; relais MJ si la carte ou le
+  cops appartient à un autre utilisateur ; carte mise à jour avant le débit.
+- Fiche de cops : bouton « Nuit de repos » (choix si les deux types sont entamés) ; partenaire
+  réciproque (les anciens liens sont défaits, par le relais MJ) ; « Donner un point » au partenaire,
+  ou à tout cops pour le chef de groupe, avec avertissements non bloquants (pas partenaires,
+  receveur chef de groupe, limite par tour).
+- Traces dans le chat pour chaque dépense, don, récupération et changement de partenaire (P8).
+
+## 0.2.2 — 13/12/2026 — Correctifs de la recette 0.2.1 (phase 2 VALIDÉE EN FOUNDRY RÉEL)
+
+- Recette 0.2.1 : tous les points validés sauf l'expérience et l'exécution de la macro de jet.
+- Expérience : la totale fait référence. Modifier l'actuelle recalcule la dépensée
+  (dépensée = totale − actuelle ; ex. 50 / 0 / 50, actuelle 30 → dépensée 20) ; modifier la totale
+  recalcule l'actuelle (gain d'expérience). La dépensée reste en lecture seule.
+- Macro « C.O.P.S. — Jet » : sans jeton sélectionné ni personnage attribué, elle ne faisait rien.
+  Elle propose désormais de choisir l'acteur parmi ceux de l'utilisateur (directement s'il n'y en a
+  qu'un) et avertit s'il n'y en a aucun.
+
+## 0.2.1 — 13/12/2026 — Correctifs de la recette de phase 2 (LIVRÉ, NON VALIDÉ)
+
+- Recette 0.2.0 : points 1 à 11 validés.
+- Verdict des jets : l'issue (réussites, marge, verdict, crash tests) est désormais recalculée à
+  partir des dés réellement lancés à chaque affichage de la carte, au lieu d'être mémorisée pendant
+  l'évaluation du jet ; l'opposition utilise ces mêmes réussites.
+- Foundry v14 : l'option dépréciée `rollMode` de `Roll#toMessage` est remplacée par `messageMode`
+  (clés de `CONFIG.ChatMessage.modes`) ; repli automatique sur l'ancien mécanisme si besoin.
+- Expérience : actuelle (modifiable), dépensée (lecture seule), totale (modifiable) ;
+  totale = actuelle + dépensée, le champ non saisi est recalculé.
+- Macro « C.O.P.S. — Jet » créée dans le monde (visible des joueurs), comme la macro
+  d'initialisation ; la macro d'initialisation la recrée si elle a été supprimée.
+
 ## 0.2.0 — 12/12/2026 — Phase 2 : moteur de jet (LIVRÉ, NON VALIDÉ)
 
 - Logique pure `src/domain/dice/pool.mjs` : seuil (compétence, caractéristique 6+, sans la compétence

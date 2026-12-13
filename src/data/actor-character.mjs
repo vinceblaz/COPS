@@ -33,7 +33,7 @@ export class COPSCharacterData extends foundry.abstract.TypeDataModel {
         initiative: int(0, { min: -2, max: 2 }),
         drawn: bool(false)
       }),
-      progression: new SchemaField({ xp: int(0, { min: 0 }), xpSpent: int(0, { min: 0 }) }),
+      progression: new SchemaField({ xp: int(0, { min: 0 }), xpSpent: int(0, { min: 0 }), xpTotal: int(0, { min: 0 }) }),
       notes: html()
     };
   }

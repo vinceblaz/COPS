@@ -5,6 +5,7 @@
  * Les entrées et l'issue sont stockées dans options.cops, pour sérialiser et réhydrater les cartes.
  */
 import { preparePool, buildFormula, countSuccesses, resolveOutcome } from "../domain/dice/pool.mjs";
+import { rescuedOutcome } from "../domain/rules/points.mjs";
 
 const COLORS = ["white", "blue", "black"];
 const APPEARANCE = {
@@ -54,23 +55,38 @@ export class COPSPoolRoll extends Roll {
     return out;
   }
 
-  /** Le total est le nombre de réussites selon les règles du livre. */
-  _evaluateTotal() {
+  /**
+   * Issue du jet recalculée à partir des dés effectivement lancés (réussites, crash tests, marge,
+   * verdict). Toujours recalculée : la carte ne dépend ni d'un total ni d'une issue mémorisés.
+   */
+  computeOutcome() {
     const prepared = this.cops.prepared;
-    if (!prepared) return super._evaluateTotal();
+    if (!prepared || !this._evaluated) return null;
     const { successes, crashTests } = countSuccesses(this.diceByColor, prepared.threshold.final);
-    const outcome = resolveOutcome(successes, prepared.difficulty);
-    this.options.cops.outcome = { successes, crashTests, ...outcome };
+    const outcome = { successes, crashTests, ...resolveOutcome(successes, prepared.difficulty) };
+    if (prepared.noChance) Object.assign(outcome, { success: false });
+    const final = this.cops.meta?.seniority?.rescued && !prepared.noChance
+      ? { ...rescuedOutcome(outcome, prepared.difficulty), rolledSuccesses: successes, senioritySpent: this.cops.meta.seniority.spent }
+      : outcome;
+    this.options.cops.outcome = final;
+    return final;
+  }
+
+  /** Le total est le nombre de réussites selon les règles du livre (dés bleus comptés double). */
+  _evaluateTotal() {
+    if (!this.cops.prepared) return super._evaluateTotal();
+    const { successes } = countSuccesses(this.diceByColor, this.cops.prepared.threshold.final);
     return successes;
   }
 
   get outcome() {
-    return this.cops.outcome ?? null;
+    return this.computeOutcome();
   }
 
   /** Contexte d'affichage de la carte. */
   async _prepareChatContext() {
-    const { prepared, meta, outcome } = this.cops;
+    const { prepared, meta } = this.cops;
+    const outcome = this.computeOutcome();
     const threshold = prepared.threshold.final;
     const dice = [];
     for (const [color, list] of Object.entries(this.diceByColor)) {
@@ -83,7 +99,12 @@ export class COPSPoolRoll extends Roll {
         });
       }
     }
-    return { prepared, meta, outcome, dice, formula: this.formula, threshold };
+    // Bouton d'ancienneté : jet raté d'un cops qui a encore des points (le relais revérifie tout).
+    const actor = meta?.actorUuid ? fromUuidSync(meta.actorUuid) : null;
+    const seniorityCost = outcome && !outcome.success && !prepared.noChance && actor?.type === "character"
+      ? Math.ceil(outcome.failureMargin / Math.max(1, meta.seniorityPointValue ?? 1)) : 0;
+    const canSpendSeniority = seniorityCost > 0 && (actor?.system.seniority?.value ?? 0) >= seniorityCost;
+    return { prepared, meta, outcome, dice, formula: this.formula, threshold, seniorityCost, canSpendSeniority };
   }
 
   async render({ template, isPrivate = false } = {}) {
